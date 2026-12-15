@@ -1,8 +1,8 @@
 <!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><title>Flamingo · Instagram Analytics</title>
-<style>*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:22px 4%;background:#111529;color:#faf8ff;font:16px/1.45 system-ui}header,nav{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap;border-bottom:1px solid #343951;padding-bottom:16px}b{color:#ffb2cb;letter-spacing:.08em}header b{margin-right:auto}button,input{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#242a46;color:white;cursor:pointer}input{width:100%;margin:10px 0}button.on,form button{background:#ffb2cb;color:#17192a}form{max-width:490px;margin:12vh auto}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin-bottom:6px}p{color:#c6cade;white-space:pre-wrap;overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(7,1fr)}nav button{padding:12px 1px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start;gap:18px}article{background:#20253f;border-radius:16px;overflow:hidden}article div{padding:16px}img{width:100%;display:block;cursor:zoom-in}small,summary{color:#8ce4d2;cursor:pointer}summary{padding-top:14px}h3{margin:10px 0 0}dialog{padding:0;border:0;background:none}dialog img{max-height:90dvh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#080916ec}#msg{color:#ffd28f}@media(max-width:650px){nav{grid-template-columns:repeat(4,1fr)}header button{font-size:13px;padding:8px}header b{font-size:14px}}#week{margin:18px 0 0;width:100%}#grid.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#grid.week article{border-radius:6px;cursor:pointer}#grid.week img{aspect-ratio:1;object-fit:contain}#grid.week article div{padding:6px;font-size:12px;overflow-wrap:anywhere}#grid.week h3{font-size:13px}#grid.week h4{grid-column:1/-1;margin:14px 0 4px;color:#ffb2cb}#grid.week details{display:none}@media(max-width:780px){#grid.week{grid-template-columns:repeat(3,minmax(0,1fr))}#grid.week h3{font-size:11px}} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.cards div,.result{background:#212740;padding:16px;border-radius:14px}.cards strong{display:block;font-size:32px}.filters{display:flex;flex-wrap:wrap;gap:10px}select{background:#313854;color:white;padding:10px;border:none;border-radius:8px;font:inherit}.meter{background:#2a314e;margin:8px 0 18px;border-radius:6px}.meter div{height:10px;background:#ffadc7;border-radius:6px}.result{margin:10px 0}.result a{display:block;color:white;margin:8px 0;overflow-wrap:anywhere}.result div{color:#ffbdd3}#stats small{cursor:auto}</style>
-<header><b>FLAMINGO　/　STUDIO</b><button hidden id=opButton>Oportunidades</button><button hidden id=switcher>Analytics</button><button id=refresh>Recargar</button><button id=lock>Salir</button></header>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:22px 4%;background:#111529;color:#faf8ff;font:16px/1.45 system-ui}header,nav{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap;border-bottom:1px solid #343951;padding-bottom:16px}b{color:#ffb2cb;letter-spacing:.08em}header b{margin-right:auto}button,input{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#242a46;color:white;cursor:pointer}input{width:100%;margin:10px 0}button.on,form button{background:#ffb2cb;color:#17192a}form{max-width:490px;margin:12vh auto}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin-bottom:6px}p{color:#c6cade;white-space:pre-wrap;overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(7,1fr)}nav button{padding:12px 1px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start;gap:18px}article{background:#20253f;border-radius:16px;overflow:hidden}article div{padding:16px}img{width:100%;display:block;cursor:zoom-in}small,summary{color:#8ce4d2;cursor:pointer}summary{padding-top:14px}h3{margin:10px 0 0}dialog{padding:0;border:0;background:none}dialog img{max-height:90dvh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#080916ec}#msg{color:#ffd28f}@media(max-width:650px){nav{grid-template-columns:repeat(4,1fr)}header button{font-size:13px;padding:8px}header b{font-size:14px}}#week{margin:18px 0 0;width:100%}#grid.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#grid.week article{border-radius:6px;cursor:pointer}#grid.week img{aspect-ratio:1;object-fit:contain}#grid.week article div{padding:6px;font-size:12px;overflow-wrap:anywhere}#grid.week h3{font-size:13px}#grid.week h4{grid-column:1/-1;margin:14px 0 4px;color:#ffb2cb}#grid.week details{display:none}@media(max-width:780px){#grid.week{grid-template-columns:repeat(3,minmax(0,1fr))}#grid.week h3{font-size:11px}} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.cards div,.result{background:#212740;padding:16px;border-radius:14px}.cards strong{display:block;font-size:32px}.filters{display:flex;flex-wrap:wrap;gap:10px}select{background:#313854;color:white;padding:10px;border:none;border-radius:8px;font:inherit}.meter{background:#2a314e;margin:8px 0 18px;border-radius:6px}.meter div{height:10px;background:#ffadc7;border-radius:6px}.result{margin:10px 0}.result a{display:block;color:white;margin:8px 0;overflow-wrap:anywhere}.result div{color:#ffbdd3}#stats small{cursor:auto}#opp textarea,#tray textarea{display:block;width:100%;font:inherit;color:white;background:#111529;border:1px solid #586182;border-radius:10px;margin:12px 0;padding:12px}#opp button,#tray button{margin:5px 5px 5px 0;text-align:left;max-width:100%;overflow-wrap:anywhere}#opp select,#tray select{max-width:100%;font:inherit;padding:9px;border-radius:8px}button:disabled{opacity:.4;cursor:default}#tray p{white-space:pre-wrap}</style>
+<header><b>FLAMINGO　/　STUDIO</b><button hidden id=planBtn>Mi semana</button><button hidden id=opButton>Oportunidades</button><button hidden id=switcher>Analytics</button><button id=refresh>Recargar</button><button id=lock>Salir</button></header>
 <p id=msg></p><form hidden><h1>Mesa editorial</h1><p>Introduce la clave de tu PC. Este navegador recordará el acceso hasta que pulses Salir.</p><input required type=password autocomplete=off aria-label="Clave del dispositivo"><button>Abrir dashboard</button></form>
-<section hidden id=opp></section><section hidden id=stats></section><main hidden><h1>Mesa editorial</h1><p id=stamp></p><nav></nav><button id=week>Vista semanal · Todos los posts</button><h2></h2><section id=grid></section></main><dialog></dialog>
+<section hidden id=tray></section><section hidden id=opp></section><section hidden id=stats></section><main hidden><h1>Mesa editorial</h1><p id=stamp></p><nav></nav><button id=week>Vista semanal · Todos los posts</button><h2></h2><section id=grid></section></main><dialog></dialog>
 <script>
 const q=s=>document.querySelector(s),add=(p,t,v='')=>{let n=document.createElement(t);n.textContent=v;p.append(n);return n},decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),fmt=s=>new Date(s).toLocaleString('es',{timeZone:'America/Toronto',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
 let model
@@ -90,6 +90,8 @@ function analytics(){
 }
 const opp=q('#opp'),opButton=q('#opButton')
 function screen(which){
+ tray.hidden=which!=='plan';counter();if(!tray.hidden)weekly()
+ window.scrollTo(0,0)
  stats.hidden=which!=='stats';opp.hidden=which!=='opp';q('main').hidden=which!=='main'
  switcher.textContent=stats.hidden?'Analytics':'Calendario'
  opButton.textContent=opp.hidden?'Oportunidades':'Calendario'
@@ -137,17 +139,113 @@ function opportunities(compare=false){
  if(p.history||p.calendar)add(box,'p','Revisar coincidencia en '+[p.history?'Instagram':'',p.calendar?'calendario':''].filter(Boolean).join(' y '))
  if(list.length>1){let d=add(box,'details');add(d,'summary','Otros mercados · '+(list.length-1));for(const x of list.slice(1))add(d,'p',move(x))}
  let a=add(box,'a','Escuchar en Spotify ↗');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer'
+ const edit=add(box,'details')
+ add(edit,'summary','Hook & Caption')
+ edit.ontoggle=()=>{if(edit.open&&!edit.querySelector('textarea')){
+ const target=add(edit,'div')
+ if(drafts.some(d=>d.p.url===p.url))add(target,'button','Ya seleccionado · Ver Mi semana').onclick=()=>screen('plan')
+ else editor(target,p,{start:data.start,end:data.end})
+ }}
  }}
  for(let s of [cat,market,range,review])s.onchange=draw
  draw()
 }
+const tray=q('#tray'),planBtn=q('#planBtn')
+let drafts=[],draftKey
+const words=s=>s.trim().split(/\s+/).filter(Boolean).length
+const todayToronto=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Toronto'}).format(new Date())
+const occupied=date=>model.days.find(d=>d.date===date)?.posts.length||0
+function counter(){planBtn.textContent=tray.hidden?'Mi semana ('+drafts.length+')':'Calendario'}
+async function initDrafts(k){
+ draftKey=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode('flamingo-week:'+k)),'AES-GCM',false,['encrypt','decrypt'])
+ const stored=JSON.parse(localStorage.getItem('flamingo-week')||'null')
+ if(stored)drafts=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(stored.iv)},draftKey,new Uint8Array(stored.body))))
+ planBtn.hidden=false;counter()
+}
+async function persist(next){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},draftKey,new TextEncoder().encode(JSON.stringify(next)))
+ localStorage.setItem('flamingo-week',JSON.stringify({iv:[...iv],body:[...new Uint8Array(data)]}))
+ drafts=next;counter()
+}
+function compose(p,cut){
+ const song='“'+p.title+'”',place=p.country==='Global'?'the global chart':p.country
+ const chart=p.country==='Global'?'Spotify Global':'Spotify '+p.country
+ const rank=p.new>3
+ const info=p.ranks?Object.entries(p.ranks).map(([k,v])=>'#'+v+' on '+k).join(', '):''
+ const hooks=p.ranks?[song+' in '+place+' — '+info+'.','Where does '+song+' rank across platforms in '+place+'?',p.artist+' across '+Object.keys(p.ranks).length+' charts in '+place+'.']:['From #'+p.old+' to #'+p.new+' on '+chart+'.',rank?'Which track climbed to #'+p.new+' on the '+chart+' Top 10?':'How far did '+song+' climb on '+chart+'?',rank?'A closer look at the '+chart+' Top 10.':p.artist+' takes the #'+p.new+' spot on '+chart+'.']
+ const leaders=p.ranks?Object.keys(p.ranks).filter(k=>p.ranks[k]===1):[]
+ const insight=leaders.length>1?'The track holds the top spot on '+leaders.join(' and ')+'. Which of these charts comes closest to what you hear around you?':p.ranks?'The gap between the highest and lowest position is '+(Math.max(...Object.values(p.ranks))-p.new)+' places. Which of these charts best reflects what you listen to?':''
+ const base=p.ranks?p.artist+' placed '+song+' at '+info+' in '+place+' on '+cut.end+'. '+insight+' Send this to someone who follows a different chart.':song+' by '+p.artist+' moved from #'+p.old+' to #'+p.new+' on '+chart+' between '+cut.start+' and '+cut.end+'. That’s a climb of '+(p.old-p.new)+' places across the two snapshots. '+(rank?'Look through the full Top 10 and pick the track you would move higher.':'Listen to the opening and the last thirty seconds back to back. Which moment would you send to a friend?')
+ const tag=p.country.replace(/[^a-zA-Z0-9]/g,'')
+ return {hooks,body:base+'\n\n#FlamingoApp '+(p.ranks?'#MusicCharts':'#SpotifyCharts')+(tag?' #'+tag+'Music':'')+' #MusicDiscovery'}
+}
+function editor(host,p,cut,saved){
+ host.replaceChildren()
+ const {hooks,body}=compose(p,cut)
+ add(host,'p',p.new>3?'Requiere el Top 10 completo con arte para cada canción.':'Verifica el corte y añade un detalle de escucha antes de aprobar.')
+ const options=add(host,'div'),buttons=[]
+ const hook=add(host,'textarea');hook.rows=3;hook.setAttribute('aria-label','Hook')
+ const text=add(host,'textarea');text.rows=9;text.setAttribute('aria-label','Caption')
+ let choice=saved?.choice??1
+ hooks.forEach((v,i)=>{const b=add(options,'button',['Dato','Pregunta · sugerida','Contexto'][i]+' · '+v);buttons.push(b)
+ b.onclick=()=>{choice=i;hook.value=v;update()}})
+ hook.value=saved?.hook??hooks[choice];text.value=saved?.body??body
+ add(host,'p','Sugiero la pregunta porque el dato del caption la responde. Si eliges Dato, evita repetir las cifras en el cuerpo.')
+ const count=add(host,'p'),date=add(host,'select');date.setAttribute('aria-label','Día propuesto')
+ add(date,'option','Reserva sin fecha').value=''
+ let now=todayToronto()
+ for(let i=0;i<7;i++){
+ const day=new Date(Date.parse(now)+i*86400000).toISOString().slice(0,10)
+ const taken=occupied(day)+drafts.filter(d=>d.day===day&&d.p.url!==p.url).length
+ const known=model.days.some(d=>d.date===day)
+ const option=add(date,'option',day+' · '+taken+'/7'+(known?'':' · provisional'))
+ option.value=day;option.disabled=taken>=7
+ }
+ if(saved?.day&&[...date.options].some(o=>o.value===saved.day&&!o.disabled))date.value=saved.day
+ add(host,'p','Provisional = fecha aún fuera del Excel sincronizado. Solo se guarda en este navegador. No programa ni publica.')
+ const save=add(host,'button','Guardar borrador');save.className='on'
+ const note=add(host,'p');note.setAttribute('role','status')
+ function update(){
+ buttons.forEach((b,i)=>b.classList.toggle('on',i===choice))
+ const n=words(hook.value+' '+text.value)
+ save.disabled=n<50||n>100||!hook.value.trim()||!/#FlamingoApp\b/i.test(text.value)
+ count.textContent=n+' palabras · 50–100 con #FlamingoApp'
+ }
+ hook.oninput=text.oninput=update;update()
+ save.onclick=async()=>{
+ const day=date.value,others=drafts.filter(d=>d.p.url!==p.url)
+ if(day&&(day<todayToronto()||occupied(day)+others.filter(d=>d.day===day).length>=7)){note.textContent='Elige otra fecha o reserva.';return}
+ if(!saved&&others.length!==drafts.length){note.textContent='Ya existe en Mi semana. Edita allí.';return}
+ const entry={p,cut,choice,hook:hook.value.trim(),body:text.value.trim(),day}
+ try{await persist([...others,entry]);screen('plan')}catch{note.textContent='No se pudo guardar en este navegador.'}
+ }
+}
+function weekly(){
+ tray.replaceChildren();add(tray,'h1','Mi semana')
+ add(tray,'p','Borradores locales · Toronto. El calendario oficial conserva sus horarios y aprobaciones. Revisa las fechas provisionales en Excel.')
+ if(!drafts.length){add(tray,'p','En Oportunidades, elige una canción y abre Hook & Caption.');add(tray,'button','Explorar oportunidades').onclick=()=>screen('opp');return}
+ const sorted=[...drafts].sort((a,b)=>(a.day||'z').localeCompare(b.day||'z'))
+ const copy=add(tray,'button','Copiar selección para revisión')
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(sorted.map(d=>[d.day||'Reserva',d.p.artist+' — '+d.p.title,d.p.country,d.p.ranks?JSON.stringify(d.p.ranks):'Spotify #'+d.p.old+' → #'+d.p.new,d.cut.end,d.p.url,d.hook,d.body].join('\n')).join('\n\n'));copy.textContent='Selección copiada'}catch{copy.textContent='Selecciona el texto manualmente'}}
+ for(const d of sorted){
+ const box=add(tray,'section');box.className='result'
+ add(box,'small',(d.day||'Reserva')+' · BORRADOR · '+d.p.country+' · corte '+d.cut.end)
+ add(box,'h3',d.p.title+' — '+d.p.artist)
+ add(box,'p',d.hook+'\n\n'+d.body)
+ const a=add(box,'button','Editar'),b=add(box,'button','Quitar'),edit=add(box,'div')
+ a.onclick=()=>editor(edit,d.p,d.cut,d)
+ b.onclick=async()=>{if(confirm('¿Quitar este borrador local?')){await persist(drafts.filter(x=>x!==d));weekly()}}
+ }}
+planBtn.onclick=()=>screen(tray.hidden?'plan':'main')
+
 async function load(key){
  if(!key){q('form').hidden=false;return}
  try{
  let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error()
  let enc=await r.json();let k=await crypto.subtle.importKey('raw',Uint8Array.from(key.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
  model=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(enc.iv)},k,decode(enc.data))))
- localStorage.setItem('studio',key);q('form').hidden=true;q('main').hidden=false;switcher.hidden=false;opButton.hidden=false
+ localStorage.setItem('studio',key);q('form').hidden=true;q('main').hidden=false;switcher.hidden=false;opButton.hidden=false;await initDrafts(key)
  q('#stamp').textContent='Toronto · Actualizado '+fmt(model.updated)+' · Imágenes hasta '+fmt(model.expires)
  q('#msg').textContent=Date.now()>Date.parse(model.expires)?'Imágenes vencidas. Pide a Codex actualizar el dashboard desde el PC.':''
  q('nav').replaceChildren()
