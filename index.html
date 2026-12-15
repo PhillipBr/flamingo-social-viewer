@@ -2,7 +2,32 @@
 <style>*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:22px 4%;background:#111529;color:#faf8ff;font:16px/1.45 system-ui}header,nav{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap;border-bottom:1px solid #343951;padding-bottom:16px}b{color:#ffb2cb;letter-spacing:.08em}header b{margin-right:auto}button,input{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#242a46;color:white;cursor:pointer}input{width:100%;margin:10px 0}button.on,form button{background:#ffb2cb;color:#17192a}form{max-width:490px;margin:12vh auto}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin-bottom:6px}p{color:#c6cade;white-space:pre-wrap;overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(7,1fr)}nav button{padding:12px 1px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start;gap:18px}article{background:#20253f;border-radius:16px;overflow:hidden}article div{padding:16px}img{width:100%;display:block;cursor:zoom-in}small,summary{color:#8ce4d2;cursor:pointer}summary{padding-top:14px}h3{margin:10px 0 0}dialog{padding:0;border:0;background:none}dialog img{max-height:90dvh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#080916ec}#msg{color:#ffd28f}@media(max-width:650px){nav{grid-template-columns:repeat(4,1fr)}header button{font-size:13px;padding:8px}header b{font-size:14px}}#week{margin:18px 0 0;width:100%}#grid.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#grid.week article{border-radius:6px;cursor:pointer}#grid.week img{aspect-ratio:4/5;object-fit:contain}#grid.week article div{padding:6px;font-size:12px;overflow-wrap:anywhere}#grid.week h3{font-size:13px}#grid.week h4{grid-column:1/-1;margin:14px 0 4px;color:#ffb2cb}#grid.week details{display:none}@media(max-width:780px){#grid.week{grid-template-columns:repeat(3,minmax(0,1fr))}#grid.week h3{font-size:11px}} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.cards div,.result{background:#212740;padding:16px;border-radius:14px}.cards strong{display:block;font-size:32px}.filters{display:flex;flex-wrap:wrap;gap:10px}select{background:#313854;color:white;padding:10px;border:none;border-radius:8px;font:inherit}.meter{background:#2a314e;margin:8px 0 18px;border-radius:6px}.meter div{height:10px;background:#ffadc7;border-radius:6px}.result{margin:10px 0}.result a{display:block;color:white;margin:8px 0;overflow-wrap:anywhere}.result div{color:#ffbdd3}#stats small{cursor:auto}#opp textarea,#tray textarea{display:block;width:100%;font:inherit;color:white;background:#111529;border:1px solid #586182;border-radius:10px;margin:12px 0;padding:12px}#opp button,#tray button{margin:5px 5px 5px 0;text-align:left;max-width:100%;overflow-wrap:anywhere}#opp select,#tray select{max-width:100%;font:inherit;padding:9px;border-radius:8px}button:disabled{opacity:.4;cursor:default}#tray p{white-space:pre-wrap}</style>
 <header><b>FLAMINGO　/　STUDIO</b><button hidden id=planBtn>Mi semana</button><button hidden id=opButton>Oportunidades</button><button hidden id=switcher>Analytics</button><button id=refresh>Recargar</button><button id=lock>Salir</button></header>
 <p id=msg></p><form hidden><h1>Mesa editorial</h1><p>Introduce la clave de tu PC. Este navegador recordará el acceso hasta que pulses Salir.</p><input required type=password autocomplete=off aria-label="Clave del dispositivo"><button>Abrir dashboard</button></form>
-<section hidden id=tray></section><section hidden id=opp></section><section hidden id=stats></section><main hidden><button class=on id=newPost>＋ Crear post</button><h1>Mesa editorial</h1><p id=stamp></p><nav></nav><button id=week>Vista semanal · Todos los posts</button><h2></h2><section id=grid></section></main><dialog></dialog><style>
+<section hidden id=tray></section><section hidden id=opp></section><section hidden id=stats></section><main hidden><button class=on id=newPost>＋ Crear post</button><h1>Mesa editorial</h1><p id=stamp></p><!--overview-->
+<style>
+#eo{margin:18px 0 30px;padding:clamp(12px,2vw,26px);border:1px solid #414964;border-radius:20px;background:#181e37}
+#eo h3{margin:0 0 8px;font-size:24px;letter-spacing:-.6px}
+#eo small,#eo p{color:#c3cce3}
+#eo .tools{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#eo button{font-size:14px;padding:9px 11px}
+#eo .metrics,#eo .days,#eo .wall,#eo .library{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+#eo .metrics div,#eo .library div{background:#242c49;padding:12px;border-radius:12px;min-width:0}
+#eo strong{display:block;font-size:26px;color:#91ecda}
+#eo .days{grid-template-columns:repeat(7,1fr);margin:14px 0;gap:4px}
+#eo .days button{padding:8px 0;font-size:13px;white-space:pre-line}
+#eo .wall{grid-template-columns:repeat(3,1fr);max-width:680px;gap:3px;margin:auto}
+#eo .wall button{padding:0;border-radius:2px;overflow:hidden;position:relative;aspect-ratio:3/4;min-width:0}
+#eo img{width:100%;display:block;object-fit:cover;aspect-ratio:4/5}
+#eo .wall img{height:100%}
+#eo .wall span{position:absolute;bottom:0;left:0;padding:4px;background:#070923dc;color:white;font-size:11px}
+#eo .library img{margin:8px 0}
+#eo .library small{display:block;margin:8px 0}
+#eo .issue{width:100%;text-align:left;margin:4px 0;white-space:normal}
+#eo summary{cursor:pointer;font-weight:650;padding:8px}
+@media(max-width:680px){#eo .metrics,#eo .library{grid-template-columns:repeat(2,1fr)}#eo .days button{font-size:11px}#eo .library div{padding:8px}}
+</style>
+<details id=eo><summary>Editorial Overview · Diseño y calendario</summary><div id=eoBody></div></details>
+
+<!--endoverview--><nav></nav><button id=week>Vista semanal · Todos los posts</button><h2></h2><section id=grid></section></main><dialog></dialog><style>
 #newPost{float:right;margin:8px 0 8px 12px;font-weight:650}
 .editPost{margin-top:12px;width:100%;border:1px solid #596184;padding:10px;color:#ffbed1}
 #composer{color-scheme:dark;width:min(850px,96vw);max-width:96vw;max-height:94dvh;background:#171c34;color:#fff;border:1px solid #424a68;border-radius:20px;overscroll-behavior:contain}
@@ -45,7 +70,7 @@
 <label>Pie en imagen<input id="edFoot" placeholder="Plataforma · Mercado · Fecha"></label>
 <h3>Music & Stories</h3>
 <label>Add Music<select id="edMusic"><option>Sin audio</option><option>Manual IG</option><option>Ranking #1</option><option>Audio propio</option></select></label>
-<label>Canción · Add Song<input id="edSong" placeholder="Artista — Canción"></label>
+<label class="wide">Diseño visual<select id="edDesign"></select><small id="edGuide"></small></label><label>Canción · Add Song<input id="edSong" placeholder="Artista — Canción"></label>
 <label>Story · misma canción<select id="edStory"><option>No</option><option>Manual +5 min</option></select></label>
 <small>Plan de edición. Añade la pista en Instagram y comparte el post en tu historia cinco minutos después de la publicación real. El bot no añade audio.</small>
 <label>Caption final · inglés<textarea rows=6 id="edCaption"></textarea></label><small id="countCaption"></small>
@@ -68,9 +93,112 @@ function cover(p){
  x.fillText(line,60,y,960);x.fillStyle=color;x.fillRect(60,954,960,4);x.font='bold 40px Arial';x.fillText('FLAMINGO    /    MAQUETA',60,1028)
  return c.toDataURL()
 }
+//startoverview
+function overview(day,mode='Balance'){
+ const root=q('#eoBody');root.replaceChildren()
+ const days=model.days,styles=model.styles||[],all=days.flatMap(d=>d.posts.filter(p=>!p.deleted).map(p=>({p,d,notes:[]}))).sort((a,b)=>(a.d.date+a.p.time).localeCompare(b.d.date+b.p.time))
+ const selected=all.filter(x=>!day||x.d===day)
+ const label=k=>styles.find(v=>v[0]===k)?.[1]||k
+ const button=(host,text,fn,on=false)=>{const el=add(host,'button',text);el.onclick=fn;if(on)el.className='on';return el}
+ const block=(c)=>{let el=add(root,'div');el.className=c;return el}
+ const norm=s=>(s||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+ const seen=new Map()
+ all.forEach(({p,d,notes},i)=>{
+  let prev=all[i-1]?.p
+  if(!p.images.length)notes.push('Falta imagen')
+  else if(p.expected&&+p.expected!==p.images.length)notes.push('Revisar cantidad de imágenes')
+  if(!p.caption.trim())notes.push('Falta caption')
+  if(p.template&&p.template===prev?.template)notes.push('Diseño consecutivo')
+  if(p.market&&p.market===prev?.market)notes.push('Mercado consecutivo')
+  if(p.artist&&p.artist.split(', ').some(a=>prev?.artist?.split(', ').includes(a)))notes.push('Artista consecutivo')
+  for(let [key,value] of [['Canción',p.song],['Caption',p.caption],['Horario',d.date+p.time]]){
+   let id=key+norm(value)
+   if(!norm(value))continue
+   if(seen.has(id))notes.push(key+' repetido · '+seen.get(id))
+   seen.set(id,d.date.slice(5)+' '+p.time)
+  }
+ })
+ const warn=selected.filter(x=>x.notes.length)
+ add(root,'h3',day?day.name+' '+day.date.slice(8):'Semana sincronizada')
+ add(root,'small',days[0].date+' — '+days.at(-1).date+' · Toronto · Sin retirados ni reservas')
+ let metrics=block('metrics');metrics.style.marginTop='14px'
+ for(let [v,l] of [[selected.length+' / '+(day?7:days.length*7),'En calendario'],[selected.filter(x=>x.p.published).length,'Publicados'],[selected.filter(x=>!x.p.published&&x.p.status==='LISTO').length,'Listos'],[warn.length,'Por revisar']]){
+  let cell=add(metrics,'div');add(cell,'strong',v);add(cell,'small',l)
+ }
+ let dates=block('days')
+ for(let d of days){let n=all.filter(x=>x.d===d).length;button(dates,d.name.slice(0,2)+' '+d.date.slice(8)+'\n'+n+'/7',()=>overview(d,mode),day===d)}
+ let bar=block('tools')
+ button(bar,'Semana',()=>overview(null,mode),!day)
+ for(let m of ['Balance','Perfil','Diseños','Alertas'])button(bar,m,()=>overview(day,m),m===mode)
+ if(mode==='Balance'){
+  let counts=new Map()
+  for(let {p} of selected)counts.set(p.kind,(counts.get(p.kind)||0)+1)
+  for(let [k,n] of counts){
+   add(root,'div',k+' · '+n)
+   let line=add(root,'div');line.style.cssText='height:7px;border-radius:8px;margin:6px 0 14px;background:#ffadca;width:'+n/selected.length*100+'%'
+  }
+  add(root,'p',selected.filter(x=>x.p.template).length+' de '+selected.length+' con diseño identificado. La rotación solo compara datos disponibles.')
+  button(root,'Ver publicaciones',()=>{render(day);q('#grid').scrollIntoView()})
+ }else if(mode==='Perfil'){
+  add(root,'p','Simulación 3×4 con la portada de cada post, del más reciente al más antiguo. Toca para abrir.')
+  let wall=block('wall')
+  for(let {p,d} of selected.slice().reverse()){
+   let tile=button(wall,'',()=>{render(d,p)})
+   let im=add(tile,'img');im.alt=p.topic;im.loading='lazy';im.src=p.images[0]||cover(p)
+   let tag=add(tile,'span',d.date.slice(8)+' · '+p.time)
+   im.onerror=()=>{im.onerror=null;im.src=cover(p);tag.textContent='Sin vista previa'}
+  }
+ }else if(mode==='Diseños'){
+  add(root,'p','Design System · 1080 × 1350. Cada plantilla abre una propuesta en el editor. Las referencias provienen del calendario sincronizado.')
+  let lib=block('library')
+  for(let [key,name,format,desc] of styles){
+   let item=add(lib,'div'),sample=all.find(x=>x.p.template===key)?.p
+   add(item,'b',name)
+   if(sample?.images.length){let im=add(item,'img');im.src=sample.images[0];im.alt=name;im.onerror=()=>im.hidden=true}
+   add(item,'small',desc)
+   add(item,'small',selected.filter(x=>x.p.template===key).length+' usos')
+   button(item,'Usar diseño',()=>openPost(day,null,key))
+  }
+ }else{
+  add(root,'p','Avisos editoriales. No bloquean la publicación ni cambian el Excel.')
+  for(let {d,p,notes} of warn)button(root,d.date.slice(5)+' · '+p.time+' — '+notes.join(' / '),()=>render(d,p)).className='issue'
+  if(!warn.length)add(root,'p','Sin alertas detectadas.')
+ }
+}
+function designPicker(p,key){
+ let select=q('#edDesign'),styles=model.styles||[]
+ select.replaceChildren()
+ const suggest=()=>{
+  let prior=model.days.flatMap(d=>d.posts.filter(x=>!x.deleted&&d.date+x.time<q('#edDate').value+q('#edTime').value).map(x=>[d.date+x.time,x.template])).sort().at(-1)?.[1]
+  const families={'Top Songs':['five','pair'],Analytics:['move','cross','timer'],Discovery:['duet','portrait','pair'],News:['portrait','duet']}
+  let ids=families[q('#edType').value]||['portrait','duet']
+  let order=[...styles.filter(x=>x[2]===q('#edFormat').value&&ids.includes(x[0])),...ids.map(id=>styles.find(x=>x[0]===id)).filter(Boolean)]
+  return order.find(x=>x[0]!==prior)||order[0]
+ }
+ add(select,'option','Automático').value=''
+ for(let [id,name] of styles)add(select,'option',name).value=id
+ select.value=key||p?.template||''
+ function refresh(){
+  let style=styles.find(x=>x[0]===select.value)||suggest()
+  q('#edGuide').textContent=style?style[1]+' · '+style[3]:''
+  select.dataset.chosen=style?.[0]||''
+ }
+ function apply(){
+  const style=styles.find(x=>x[0]===select.value)
+  if(style)q('#edFormat').value=style[2]
+  refresh()
+ }
+ select.onchange=apply
+ if(key){q('#edType').value=({five:'Top Songs',move:'Analytics',timer:'Analytics',cross:'Analytics'})[key]||'Discovery';apply()}
+ refresh()
+ return refresh
+}
+
+//endoverview
 let activeDay
 function render(day,focus){
  activeDay=day
+ overview(day)
  const weekly=!day,grid=q('#grid');grid.replaceChildren();grid.classList.toggle('week',weekly)
  q('#week').classList.toggle('on',weekly)
  const days=weekly?model.days:[day],all=days.flatMap(d=>d.posts)
@@ -304,7 +432,7 @@ function weekly(){
 planBtn.onclick=()=>screen(tray.hidden?'plan':'main')
 
 const modal=q('#composer')
-function openPost(day,p){
+function openPost(day,p,key){
  const choices=(id,items,value)=>{
  const node=q(id);node.replaceChildren()
  if(value&&!items.includes(value))items.unshift(value)
@@ -327,8 +455,10 @@ function openPost(day,p){
  for(const field of ['edPrompt','edFoot','edRanks','edLinks'])q('#'+field).value=''
  const img=q('#sample');img.onerror=()=>{img.onerror=null;img.src=cover(p||{title:'Post',kind:'Discovery'})}
  img.src=p?.images[0]||cover(p||{title:'Post',kind:'Discovery'})
+ const refreshDesign=designPicker(p,key)
  function val(id){return q('#ed'+id).value.trim()}
  function update(){
+ refreshDesign()
  q('#spec').textContent=val('Type')+' · '+val('Format')+' · '+val('Qty')+' img'
  q('#headline').textContent=val('Title')||'Nueva propuesta'
  const date=val('Date'),d=model.days.find(v=>v.date===date)
@@ -340,7 +470,7 @@ function openPost(day,p){
  q('#brief').onclick=()=>{
  const prompt=q('#edPrompt')
  if(prompt.value.trim()&&!confirm('¿Reemplazar el prompt de esta vista previa?'))return
- prompt.value=['Preparar '+val('Type')+' · '+val('Format')+' para '+val('Date')+'.',val('Title'),val('Ranks'),val('Links')?'Investigar y contrastar estas fuentes antes de redactar: '+val('Links'):'Verificar el tema con fuentes originales.',val('Type').startsWith('Top ')?'Mostrar el ranking completo desde #1 y verificar cada crédito.':val('Type')==='Analytics'?'Comparar cortes equivalentes y verificar el ID de la grabación.':'Explicar por qué merece la pena escuchar la canción.',val('Qty')+' imágenes · '+val('Size')+'. Usar marca oficial y texto público en inglés.'].filter(Boolean).join('\n')
+ prompt.value=['Diseño 4:5 · '+q('#edDesign').dataset.chosen+' · '+q('#edGuide').textContent,'Preparar '+val('Type')+' · '+val('Format')+' para '+val('Date')+'.',val('Title'),val('Ranks'),val('Links')?'Investigar y contrastar estas fuentes antes de redactar: '+val('Links'):'Verificar el tema con fuentes originales.',val('Type').startsWith('Top ')?'Mostrar el ranking completo desde #1 y verificar cada crédito.':val('Type')==='Analytics'?'Comparar cortes equivalentes y verificar el ID de la grabación.':'Explicar por qué merece la pena escuchar la canción.',val('Qty')+' imágenes · '+val('Size')+'. Usar marca oficial y texto público en inglés.'].filter(Boolean).join('\n')
  }
  update();modal.showModal();modal.scrollTop=0
 }
