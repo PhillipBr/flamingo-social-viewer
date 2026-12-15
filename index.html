@@ -316,13 +316,9 @@ function communityStudio(){
  add(root,'h1','Comunidad · DJs')
  add(root,'p','Busca en tu directorio o abre una búsqueda pública. Verifica la cuenta antes de escribir. Studio no envía mensajes.')
  const questionnaire=[
-['¿Dónde tocas más a menudo?','Where do you play most often?','Club|Eventos privados|Radio o streaming|Casa|Festivales|Otro','Clubs|Private events|Radio or streaming|Home|Festivals|Other'],
-['¿Qué usas para organizar tu música?','What do you use to manage your music?','rekordbox|Serato|Traktor|Engine DJ|VirtualDJ|Carpetas|Streaming|Otro','rekordbox|Serato|Traktor|Engine DJ|VirtualDJ|Folders|Streaming|Other'],
-['La última vez que guardaste un tema, ¿cómo lo clasificaste primero?','How did you file the last track you saved?','Género|BPM|Tonalidad|Energía|Evento o set|Fecha|No lo clasifiqué|Otro','Genre|BPM|Key|Energy|Event or set|Date|No sorting|Other'],
-['¿Qué te quitó más tiempo al preparar tu último set?','What took the most time getting your last set ready?','Encontrar música|Etiquetar|Eliminar duplicados|Armar la secuencia|Sincronizar equipos|Nada|Otro','Finding tracks|Tagging|Removing duplicates|Sequencing|Syncing devices|Nothing|Other'],
-['¿Cómo encontraste el último tema que añadiste?','How did you discover the last track you added?','Otro DJ|Redes sociales|Rankings|Record pool|Streaming|Tienda o sello|Otro','Another DJ|Social media|Charts|Record pool|Streaming|Store or label|Other'],
-['Si recibieras sugerencias, ¿qué priorizarías?','If you received recommendations, what would matter most?','Afinidad con mi biblioteca|Tendencias locales|Otros DJs|Compatibilidad BPM o tono|Novedades de mi género|No quiero sugerencias|Otro','Fit with my library|Local trends|Other DJs|BPM or key match|New releases in my genre|No suggestions|Other']]
-
+['¿Qué buscas al elegir el próximo tema?','What do you look for in your next track?','Título o artista|Género|BPM|Tonalidad|Energía|Remix o edit|Extended mix|Temas populares|Novedades','Title or artist|Genre|BPM|Key|Energy|Remix or edit|Extended mix|Popular tracks|New releases'],
+['¿Cómo ordenas tu música?','How do you organize your tracks?','Carpetas|Playlists o crates|Etiquetas|Género|BPM o tonalidad|Energía|Evento o público|Fecha|Sin orden fijo','Folders|Playlists or crates|Tags|Genre|BPM or key|Energy|Event or crowd|Date|No fixed system'],
+['¿Qué te ahorraría más tiempo?','What would save you the most time?','Combinar filtros|Encontrar versiones|Etiquetar automáticamente|Detectar duplicados|Armar playlists|Sugerir temas compatibles|Ver tendencias locales|Otra cosa','Combining filters|Finding versions|Auto-tagging|Finding duplicates|Building playlists|Suggesting compatible tracks|Seeing local trends|Something else']]
  const surveyURL=new URL('dj.html',location.href).href
  const directory=[['startingfromscratch','DJ Starting From Scratch','Toronto · Hip hop, R&B','https://www.mixcloud.com/djstartingfromscratch/'],['djkonnekt','DJ Konnekt','Toronto · Dancehall, Afrobeats','https://www.mixcloud.com/kdottdot/']]
  let contacts=Object.assign(Object.create(null),JSON.parse(localStorage.getItem('studio.dj.v1')||'{}'))
@@ -340,20 +336,20 @@ function communityStudio(){
  add(surveyPanel,'summary','Encuesta · Bibliotecas y tendencias')
  link(surveyPanel,'Abrir encuesta ES',surveyURL);link(surveyPanel,'English',surveyURL+'#en')
  add(surveyPanel,'p','Pega la respuesta recibida en el chat. Se guarda solo el código de opciones en este navegador, sin perfil ni texto libre. Registra una vez cada respuesta.')
- let input=field(surveyPanel,'Respuesta FLAMDJ1','textarea'),report=add(surveyPanel,'div')
- let answers=JSON.parse(localStorage.getItem('studio.survey.v1')||'[]')
+ let input=field(surveyPanel,'Respuesta FLAMDJ2','textarea'),report=add(surveyPanel,'div')
+ let answers=JSON.parse(localStorage.getItem('studio.survey.v2')||'[]')
  function summary(){
  report.replaceChildren();add(report,'h3',answers.length+' respuestas locales')
  questionnaire.forEach((r,i)=>{
- const opts=r[2].split('|'),counts=opts.map((v,j)=>[v,answers.filter(a=>+a[i]===j+1).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])
+ const opts=r[2].split('|'),counts=opts.map((v,j)=>[v,answers.filter(a=>a[i].includes(String(j+1))).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])
  if(counts.length){add(report,'strong',r[0]);add(report,'p',counts.map(x=>x.join(' · ')).join(' / '))}
  })
- localStorage.setItem('studio.survey.v1',JSON.stringify(answers))
+ localStorage.setItem('studio.survey.v2',JSON.stringify(answers))
  }
  const saveAnswer=add(surveyPanel,'button','Registrar respuesta'),undo=add(surveyPanel,'button','Deshacer última'),notice=add(surveyPanel,'p')
  saveAnswer.onclick=()=>{
- let code=input.value.trim().match(/^FLAMDJ1-([0-9]{6})(?:\s|$)/)?.[1]
- if(!code||!+code||[...code].some((x,i)=>+x>questionnaire[i][2].split('|').length)){notice.textContent='Revisa el código o las respuestas vacías.';return}
+ let code=input.value.trim().match(/^FLAMDJ2-((?:0|[1-9]{1,2})-(?:0|[1-9]{1,2})-(?:0|[1-8]{1,2}))(?:\s|$)/)?.[1]?.split('-')
+ if(!code||code.every(v=>v==='0')||code.some(v=>v.length===2&&v[0]===v[1])){notice.textContent='Revisa el código de la encuesta de tres preguntas.';return}
  answers.push(code);summary();input.value='';notice.textContent='Respuesta registrada'
  }
  undo.onclick=()=>{if(answers.length&&confirm('¿Quitar la última respuesta?')){answers.pop();summary();notice.textContent='Última respuesta retirada'}}
@@ -388,7 +384,7 @@ function communityStudio(){
  let copy=add(box,'button','Copiar consulta')
  function draft(){
  let en=language.selectedIndex
- if(!topic.selectedIndex){msg.value=(en?'Hi @'+id+'! We’re researching how DJs organize music for Flamingo. Would you like to share your workflow? Participation is optional. Send back the copied answers here if you’d like. '+surveyURL+'#en':'¡Hola @'+id+'! En Flamingo estamos investigando cómo organizan su música los DJs. ¿Te gustaría contarnos tu experiencia? Es voluntario. Si te interesa, copia las respuestas y pégalas aquí. '+surveyURL);return}
+ if(!topic.selectedIndex){msg.value=en?'Hi @'+id+'! I’m working on Flamingo, a tool to help DJs find their next track. How do you search and organize your music? Here are three quick questions. Just paste your answers back here. Thanks! '+surveyURL+'#en':'¡Hola @'+id+'! Estoy desarrollando Flamingo para ayudar a DJs a encontrar el próximo tema de su set. ¿Me cuentas cómo buscas y ordenas tu música? Son tres preguntas rápidas. Puedes pegar las respuestas aquí mismo. ¡Gracias! '+surveyURL;return}
  msg.value=(en?'Hi @'+id+'! I’m with Flamingo. ':'¡Hola @'+id+'! Soy parte de Flamingo. ')+(en?['What’s one track that’s working in your sets lately, and why?','Which sound is gaining ground on your local dance floor?','Would you be open to a three-question interview about your sets?']:['¿Qué canción te está funcionando mejor en tus sets y por qué?','¿Qué sonido está ganando fuerza en las pistas de tu ciudad?','¿Te interesaría una entrevista de tres preguntas sobre tus sets?'])[topic.selectedIndex-1]+(en?' We’ll ask before sharing your answer.':' Te pediremos permiso antes de compartir tu respuesta.')
  }
  function guard(){copy.disabled=msg.disabled=stage.value===stages[4]||contacts[id]===stages[4]}
