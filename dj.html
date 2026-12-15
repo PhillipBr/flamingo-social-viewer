@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Flamingo · DJ Library</title>
+<style>*{box-sizing:border-box}body{background:#101329;color:#faf8fe;font:17px/1.5 system-ui;margin:auto;max-width:630px;padding:26px 20px 70px}b{color:#ffaccb;letter-spacing:3px}h1{line-height:1.05;font-size:clamp(34px,7vw,54px)}label{display:block;margin:24px 0;font-weight:600}select,textarea,button,a{display:block;border:1px solid #515878;background:#212744;color:white;width:100%;padding:14px;margin:9px 0;border-radius:12px;font:16px system-ui}button{background:#ffaccb;color:#171c33;font-weight:bold;cursor:pointer}small,p{color:#bdcbe6}#lang{float:right;width:auto;margin:0;padding:7px 13px}#notice{color:#89efd2}</style>
+<button id="lang">EN</button><b>FLAMINGO / DJ</b><h1></h1><p></p><form></form><div id="out" hidden><textarea rows="10" readonly aria-label="Resumen"></textarea><button id="copy"></button><div id="notice" role="status"></div><small></small></div>
+<script>
+const questions=[
+['¿Dónde tocas más a menudo?','Where do you play most often?','Club|Eventos privados|Radio o streaming|Casa|Festivales|Otro','Clubs|Private events|Radio or streaming|Home|Festivals|Other'],
+['¿Qué usas para organizar tu música?','What do you use to manage your music?','rekordbox|Serato|Traktor|Engine DJ|VirtualDJ|Carpetas|Streaming|Otro','rekordbox|Serato|Traktor|Engine DJ|VirtualDJ|Folders|Streaming|Other'],
+['La última vez que guardaste un tema, ¿cómo lo clasificaste primero?','How did you file the last track you saved?','Género|BPM|Tonalidad|Energía|Evento o set|Fecha|No lo clasifiqué|Otro','Genre|BPM|Key|Energy|Event or set|Date|No sorting|Other'],
+['¿Qué te quitó más tiempo al preparar tu último set?','What took the most time getting your last set ready?','Encontrar música|Etiquetar|Eliminar duplicados|Armar la secuencia|Sincronizar equipos|Nada|Otro','Finding tracks|Tagging|Removing duplicates|Sequencing|Syncing devices|Nothing|Other'],
+['¿Cómo encontraste el último tema que añadiste?','How did you discover the last track you added?','Otro DJ|Redes sociales|Rankings|Record pool|Streaming|Tienda o sello|Otro','Another DJ|Social media|Charts|Record pool|Streaming|Store or label|Other'],
+['Si recibieras sugerencias, ¿qué priorizarías?','If you received recommendations, what would matter most?','Afinidad con mi biblioteca|Tendencias locales|Otros DJs|Compatibilidad BPM o tono|Novedades de mi género|No quiero sugerencias|Otro','Fit with my library|Local trends|Other DJs|BPM or key match|New releases in my genre|No suggestions|Other']]
+const q=s=>document.querySelector(s),f=q('form'),o=q('#out')
+let en=Number(location.hash==='#en')
+function draw(){
+ let old=Array.from(f.querySelectorAll('select'),s=>s.selectedIndex),note=f.querySelector('textarea')?.value||''
+ f.replaceChildren();o.hidden=true;document.documentElement.lang=en?'en':'es';q('#lang').textContent=en?'ES':'EN'
+ q('h1').textContent=en?'How do you organize your tracks?':'¿Cómo ordenas tu música?'
+ q('p').textContent=en?'Help shape Flamingo’s app and music coverage. Pick one answer per question or skip any. Nothing is sent automatically.':'Ayúdanos a diseñar Flamingo y su contenido musical. Elige una respuesta por pregunta o salta las que quieras. No se envía nada automáticamente.'
+ questions.forEach((r,i)=>{let l=document.createElement('label');l.textContent=(i+1)+' · '+r[en];let s=document.createElement('select');s.add(new Option(en?'Skip':'Omitir'));for(let v of r[2+en].split('|'))s.add(new Option(v));s.selectedIndex=old[i]||0;l.append(s);f.append(l)})
+ let l=document.createElement('label');l.textContent=en?'What would you change about your workflow? Optional, no personal details.':'¿Qué cambiarías de tu proceso? Opcional, sin datos personales.'
+ let a=document.createElement('textarea');a.maxLength=400;a.rows=3;a.value=note;l.append(a);f.append(l)
+ let b=document.createElement('button');b.textContent=en?'Review answers':'Revisar respuestas';f.append(b)
+ q('#copy').textContent=en?'Copy answers':'Copiar respuestas'
+ q('small').textContent=en?'Paste the text into the conversation where you received this link. If you share it, Flamingo will use your feedback for internal research. Your profile will be visible in the chat.':'Pega el texto en la conversación donde recibiste este enlace. Si lo compartes, Flamingo usará tus respuestas para investigación interna. Tu perfil será visible en el chat.'
+}
+q('#lang').onclick=()=>{en=1-en;draw()}
+f.oninput=()=>o.hidden=true
+f.onsubmit=e=>{e.preventDefault();let s=[...f.querySelectorAll('select')];q('#notice').textContent='';q('#out textarea').value=['FLAMDJ1-'+s.map(v=>v.selectedIndex).join(''),...s.map((v,i)=>v.selectedIndex?(i+1)+'. '+v.selectedOptions[0].text:''),f.querySelector('textarea').value.trim()].filter(Boolean).join('\n');o.hidden=false;o.scrollIntoView()}
+q('#copy').onclick=async()=>{let a=q('#out textarea');try{await navigator.clipboard.writeText(a.value);q('#notice').textContent=en?'Copied · Not sent':'Copiado · Sin enviar'}catch{a.select();q('#notice').textContent=en?'Select Copy':'Selecciona Copiar'}}
+draw()
+</script></html>
