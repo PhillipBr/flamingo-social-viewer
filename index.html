@@ -110,7 +110,7 @@ async function refreshCharts(){
    })))
    let changed=false
    for(const p of posts){
-     const group=p.slides.filter(s=>s.chart)
+     const group=p.status==='BORRADOR'?p.slides.filter(s=>s.chart):[]
      if(!group.length)continue
      const cut=exports.get(group[0].chart)[0].ChartDate
      if(!group.every(s=>exports.get(s.chart)[0].ChartDate===cut&&cut>=s.date))continue
