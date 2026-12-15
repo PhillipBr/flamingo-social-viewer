@@ -1,21 +1,44 @@
 <!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><title>Flamingo · Mesa editorial</title>
-<style>*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:22px 4%;background:#111529;color:#faf8ff;font:16px/1.45 system-ui}header,nav{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap;border-bottom:1px solid #343951;padding-bottom:16px}b{color:#ffb2cb;letter-spacing:.08em}header b{margin-right:auto}button,input{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#242a46;color:white;cursor:pointer}input{width:100%;margin:10px 0}button.on,form button{background:#ffb2cb;color:#17192a}form{max-width:490px;margin:12vh auto}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin-bottom:6px}p{color:#c6cade;white-space:pre-wrap;overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(7,1fr)}nav button{padding:12px 1px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start;gap:18px}article{background:#20253f;border-radius:16px;overflow:hidden}article div{padding:16px}img{width:100%;display:block;cursor:zoom-in}small,summary{color:#8ce4d2;cursor:pointer}summary{padding-top:14px}h3{margin:10px 0 0}dialog{padding:0;border:0;background:none}dialog img{max-height:90dvh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#080916ec}#msg{color:#ffd28f}@media(max-width:650px){nav{grid-template-columns:repeat(4,1fr)}header button{font-size:13px;padding:8px}header b{font-size:14px}}</style>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:22px 4%;background:#111529;color:#faf8ff;font:16px/1.45 system-ui}header,nav{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap;border-bottom:1px solid #343951;padding-bottom:16px}b{color:#ffb2cb;letter-spacing:.08em}header b{margin-right:auto}button,input{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#242a46;color:white;cursor:pointer}input{width:100%;margin:10px 0}button.on,form button{background:#ffb2cb;color:#17192a}form{max-width:490px;margin:12vh auto}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin-bottom:6px}p{color:#c6cade;white-space:pre-wrap;overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(7,1fr)}nav button{padding:12px 1px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start;gap:18px}article{background:#20253f;border-radius:16px;overflow:hidden}article div{padding:16px}img{width:100%;display:block;cursor:zoom-in}small,summary{color:#8ce4d2;cursor:pointer}summary{padding-top:14px}h3{margin:10px 0 0}dialog{padding:0;border:0;background:none}dialog img{max-height:90dvh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#080916ec}#msg{color:#ffd28f}@media(max-width:650px){nav{grid-template-columns:repeat(4,1fr)}header button{font-size:13px;padding:8px}header b{font-size:14px}}#week{margin:18px 0 0;width:100%}#grid.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#grid.week article{border-radius:6px;cursor:pointer}#grid.week img{aspect-ratio:1;object-fit:contain}#grid.week article div{padding:6px;font-size:12px;overflow-wrap:anywhere}#grid.week h3{font-size:13px}#grid.week h4{grid-column:1/-1;margin:14px 0 4px;color:#ffb2cb}#grid.week details{display:none}@media(max-width:780px){#grid.week{grid-template-columns:repeat(3,minmax(0,1fr))}#grid.week h3{font-size:11px}} </style>
 <header><b>FLAMINGO　/　STUDIO</b><button id=refresh>Recargar</button><button id=lock>Salir</button></header>
 <p id=msg></p><form hidden><h1>Mesa editorial</h1><p>Introduce la clave de tu PC. Este navegador recordará el acceso hasta que pulses Salir.</p><input required type=password autocomplete=off aria-label="Clave del dispositivo"><button>Abrir dashboard</button></form>
-<main hidden><h1>Mesa editorial</h1><p id=stamp></p><nav></nav><h2></h2><section id=grid></section></main><dialog></dialog>
+<main hidden><h1>Mesa editorial</h1><p id=stamp></p><nav></nav><button id=week>Vista semanal · Todos los posts</button><h2></h2><section id=grid></section></main><dialog></dialog>
 <script>
 const q=s=>document.querySelector(s),add=(p,t,v='')=>{let n=document.createElement(t);n.textContent=v;p.append(n);return n},decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),fmt=s=>new Date(s).toLocaleString('es',{timeZone:'America/Toronto',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
 let model
-function render(day){
- q('#grid').replaceChildren();q('h2').textContent=day.name+' · '+day.posts.length+' piezas'
- for(let btn of q('nav').children)btn.classList.toggle('on',btn.dataset.date===day.date)
- for(let p of day.posts){
- let a=add(q('#grid'),'article')
- for(let url of p.images){let img=add(a,'img');img.alt=p.title;img.src=url;img.onerror=()=>img.replaceWith('Imagen no disponible. Renueva desde el PC.');img.onclick=()=>{let box=q('dialog');box.replaceChildren(img.cloneNode());box.showModal();box.onclick=()=>box.close()}}
- let d=add(a,'div');add(d,'small',p.time+'　·　'+p.status);add(d,'h3',p.title)
- if(!p.images.length)add(d,'p','Sin imagen vinculada')
- if(p.caption){let sub=add(d,'details');add(sub,'summary','Ver caption');add(sub,'p',p.caption)}
- }}
+function cover(p){
+ const c=document.createElement('canvas');c.width=c.height=1080
+ const x=c.getContext('2d'),k=p.kind||p.title
+ const color=({Analytics:'#95edda',Discovery:'#ffbbcd',News:'#ffce7a','Top Songs':'#b6baff',Community:'#ecff8f'})[k]||'#9dd9ff'
+ x.fillStyle='#222843';x.fillRect(0,0,1080,1080);x.fillStyle=color;x.fillRect(0,0,1080,166)
+ x.fillStyle='#17192a';x.font='bold 64px Arial';x.fillText(k.toUpperCase(),60,106,950)
+ x.fillStyle=color;x.font='bold 38px Arial';x.fillText((p.format||'').toUpperCase(),60,263,950)
+ x.fillStyle='white';x.font='bold 88px Arial';let line='',y=395
+ for(let word of (p.topic||p.title).split(' ')){if(line&&x.measureText(line+' '+word).width>960){x.fillText(line,60,y,960);line='';y+=98}line+=(line?' ':'')+word}
+ x.fillText(line,60,y,960);x.fillStyle=color;x.fillRect(60,954,960,4);x.font='bold 40px Arial';x.fillText('FLAMINGO    /    MAQUETA',60,1028)
+ return c.toDataURL()
+}
+function render(day,focus){
+ const weekly=!day,grid=q('#grid');grid.replaceChildren();grid.classList.toggle('week',weekly)
+ q('#week').classList.toggle('on',weekly)
+ const days=weekly?model.days:[day],all=days.flatMap(d=>d.posts)
+ q('h2').textContent=(weekly?'Semana':day.name)+' · '+all.length+' piezas · '+all.filter(p=>!p.images.length).length+' maquetas'
+ for(let btn of q('nav').children)btn.classList.toggle('on',btn.dataset.date===day?.date)
+ for(let d0 of days){
+ if(weekly)add(grid,'h4',d0.name+' · '+d0.date.slice(8)+'/'+d0.date.slice(5,7))
+ for(let p of d0.posts){
+ let a=add(grid,'article')
+ if(weekly)a.onclick=()=>render(d0,p)
+ function poster(img){img.onerror=null;img.src=cover(p);img.alt='Maqueta '+p.title}
+ for(let url of (p.images.length?p.images:[null]).slice(0,weekly?1:undefined)){
+ let img=add(a,'img');img.alt=p.title;img.loading='lazy';img.onerror=()=>poster(img);if(url)img.src=url;else poster(img)
+ if(!weekly)img.onclick=()=>{let box=q('dialog');box.replaceChildren(img.cloneNode());box.showModal();box.onclick=()=>box.close()}}
+ let d=add(a,'div');add(d,'small',p.time+' · '+(weekly?p.kind||p.title:p.status));add(d,'h3',weekly?p.format||p.title:p.topic||p.title)
+ if(!p.images.length&&!weekly)add(d,'p','Maqueta de planificación · falta arte vinculado')
+ if(p.caption&&!weekly){let sub=add(d,'details');add(sub,'summary','Ver caption');add(sub,'p',p.caption)}
+ if(focus===p)requestAnimationFrame(()=>a.scrollIntoView({block:'start'}))
+ }}}
+q('#week').onclick=()=>render(null)
 async function load(key){
  if(!key){q('form').hidden=false;return}
  try{
@@ -27,7 +50,7 @@ async function load(key){
  q('#msg').textContent=Date.now()>Date.parse(model.expires)?'Imágenes vencidas. Pide a Codex actualizar el dashboard desde el PC.':''
  q('nav').replaceChildren()
  for(let d of model.days){let btn=add(q('nav'),'button',d.name.slice(0,3)+' '+d.date.slice(-2));btn.dataset.date=d.date;btn.onclick=()=>render(d)}
- render(model.days.at(-1))
+ render(null)
  }catch{q('form').hidden=false;q('#msg').textContent='Revisa la clave o vuelve a cargar cuando GitHub termine de actualizar.'}}
 q('form').onsubmit=e=>{e.preventDefault();load(q('input').value.trim())}
 q('#refresh').onclick=()=>location.reload();q('#lock').onclick=()=>{localStorage.removeItem('studio');location.reload()};load(localStorage.getItem('studio'))
