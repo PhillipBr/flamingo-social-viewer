@@ -1,8 +1,8 @@
 <!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><title>Flamingo · Instagram Analytics</title>
 <style>*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:22px 4%;background:#111529;color:#faf8ff;font:16px/1.45 system-ui}header,nav{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap;border-bottom:1px solid #343951;padding-bottom:16px}b{color:#ffb2cb;letter-spacing:.08em}header b{margin-right:auto}button,input{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#242a46;color:white;cursor:pointer}input{width:100%;margin:10px 0}button.on,form button{background:#ffb2cb;color:#17192a}form{max-width:490px;margin:12vh auto}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin-bottom:6px}p{color:#c6cade;white-space:pre-wrap;overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(7,1fr)}nav button{padding:12px 1px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start;gap:18px}article{background:#20253f;border-radius:16px;overflow:hidden}article div{padding:16px}img{width:100%;display:block;cursor:zoom-in}small,summary{color:#8ce4d2;cursor:pointer}summary{padding-top:14px}h3{margin:10px 0 0}dialog{padding:0;border:0;background:none}dialog img{max-height:90dvh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#080916ec}#msg{color:#ffd28f}@media(max-width:650px){nav{grid-template-columns:repeat(4,1fr)}header button{font-size:13px;padding:8px}header b{font-size:14px}}#week{margin:18px 0 0;width:100%}#grid.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#grid.week article{border-radius:6px;cursor:pointer}#grid.week img{aspect-ratio:4/5;object-fit:contain}#grid.week article div{padding:6px;font-size:12px;overflow-wrap:anywhere}#grid.week h3{font-size:13px}#grid.week h4{grid-column:1/-1;margin:14px 0 4px;color:#ffb2cb}#grid.week details{display:none}@media(max-width:780px){#grid.week{grid-template-columns:repeat(3,minmax(0,1fr))}#grid.week h3{font-size:11px}} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.cards div,.result{background:#212740;padding:16px;border-radius:14px}.cards strong{display:block;font-size:32px}.filters{display:flex;flex-wrap:wrap;gap:10px}select{background:#313854;color:white;padding:10px;border:none;border-radius:8px;font:inherit}.meter{background:#2a314e;margin:8px 0 18px;border-radius:6px}.meter div{height:10px;background:#ffadc7;border-radius:6px}.result{margin:10px 0}.result a{display:block;color:white;margin:8px 0;overflow-wrap:anywhere}.result div{color:#ffbdd3}#stats small{cursor:auto}#opp textarea,#tray textarea{display:block;width:100%;font:inherit;color:white;background:#111529;border:1px solid #586182;border-radius:10px;margin:12px 0;padding:12px}#opp button,#tray button{margin:5px 5px 5px 0;text-align:left;max-width:100%;overflow-wrap:anywhere}#opp select,#tray select{max-width:100%;font:inherit;padding:9px;border-radius:8px}button:disabled{opacity:.4;cursor:default}#tray p{white-space:pre-wrap}</style>
-<header><b>FLAMINGO　/　STUDIO</b><button hidden id=planBtn>Mi semana</button><button hidden id=opButton>Oportunidades</button><button hidden id=switcher>Analytics</button><button id=refresh>Recargar</button><button id=lock>Salir</button></header>
+<header><b>FLAMINGO　/　STUDIO</b><button hidden id=planBtn>Mi semana</button><button hidden id=opButton>Oportunidades</button><button hidden id=switcher>Analytics</button><button hidden id=cmBtn>CM · DJs</button><button id=refresh>Recargar</button><button id=lock>Salir</button></header>
 <p id=msg></p><form hidden><h1>Mesa editorial</h1><p>Introduce la clave de tu PC. Este navegador recordará el acceso hasta que pulses Salir.</p><input required type=password autocomplete=off aria-label="Clave del dispositivo"><button>Abrir dashboard</button></form>
-<section hidden id=tray></section><section hidden id=opp></section><section hidden id=stats></section><main hidden><button class=on id=newPost>＋ Crear post</button><h1>Mesa editorial</h1><p id=stamp></p><!--overview-->
+<style>#community{max-width:740px;margin:auto}#community label,#community button,#community input,#community select,#community textarea,.studioBox select{display:block;width:100%;margin:10px 0;white-space:normal;overflow-wrap:anywhere}#community button{text-align:left}#community a{display:inline-block;color:#99ebda;margin:6px 18px 10px 0}.studioBox{padding:18px;background:#1e2542;border-radius:16px;margin:16px 0;overflow-wrap:anywhere}.studioBox textarea,.studioBox select,#community select{background:#10162c;color:white;padding:12px;font:inherit;border-radius:10px}</style><section hidden id=community></section><section hidden id=tray></section><section hidden id=opp></section><section hidden id=stats></section><main hidden><button class=on id=newPost>＋ Crear post</button><h1>Mesa editorial</h1><p id=stamp></p><!--overview-->
 <style>
 #eo{margin:18px 0 30px;padding:clamp(12px,2vw,26px);border:1px solid #414964;border-radius:20px;background:#181e37}
 #eo h3{margin:0 0 8px;font-size:24px;letter-spacing:-.6px}
@@ -261,6 +261,7 @@ function analytics(){
  add(panel,'p',rows.length+' posts seleccionados · '+rows.filter(r=>r.job).length+' vinculados por ID a Studio. Los filtros seleccionan publicaciones. Las cifras son acumuladas hasta la captura.')
  if(!a.allowed)add(panel,'p','Alcance, vistas, guardados y compartidos · N/D hasta autorizar Insights en Meta.').style.color='#ffcb90'
  if(!rows.length)return
+ performanceStudio(panel,rows,a.stamp)
  add(panel,'h2','Likes por publicación')
  const groups=[...new Set(rows.map(kind))].map(k=>{let g=rows.filter(r=>kind(r)===k),v=sum(g,'like_count');return [formats[k]||k,g.length,v===null?null:v/g.length]})
  const max=Math.max(.01,...groups.map(g=>g[2]))
@@ -281,7 +282,95 @@ function analytics(){
  period.onchange=type.onchange=order.onchange=draw;draw()
 }
 const opp=q('#opp'),opButton=q('#opButton')
+//cmStart
+function performanceStudio(host,rows,stamp){
+ const box=add(host,'div');box.className='studioBox'
+ add(box,'h3','Rendimiento editorial')
+ const dim=add(box,'select');dim.setAttribute('aria-label','Comparar por')
+ for(let s of ['Franja de Toronto','Día','Formato','Diseño','Mercado del post','Artista'])add(dim,'option',s)
+ let output=add(box,'div')
+ function draw(){
+ output.replaceChildren()
+ let groups=new Map(),n=0
+ for(let r of rows){
+ if(Date.parse(stamp)-Date.parse(r.timestamp)<86400000||![r.like_count,r.comments_count].every(Number.isFinite))continue
+ let local=(o)=>new Intl.DateTimeFormat('es',{timeZone:'America/Toronto',...o}).format(new Date(r.timestamp))
+ let h=Math.floor(Number(local({hour:'2-digit',hourCycle:'h23'}))/3)*3
+ let k=[h+'–'+(h+2)+':59',local({weekday:'long'}),r.media_product_type==='REELS'?'REELS':r.media_type,r.template,r.market,r.artist][dim.selectedIndex]
+ if(!k)continue
+ let g=groups.get(k)||[];g.push(r.like_count+r.comments_count);groups.set(k,g);n++
+ }
+ const result=[...groups].map(([k,g])=>[k,g.length,g.reduce((a,b)=>a+b,0)/g.length]).sort((a,b)=>b[2]-a[2])
+ add(output,'p',n+' de '+rows.length+' posts · Promedio de likes + comentarios acumulados. Solo posts de al menos 24 h con datos completos. La antigüedad puede influir.')
+ for(let [k,count,avg] of result){
+ add(output,'div',k+' · '+avg.toFixed(2)+' · '+count+' posts')
+ add(output,'div').style.cssText='height:6px;background:#88e1cf;margin:5px 0 10px;border-radius:4px;width:'+100*avg/(result[0][2]||1)+'%'
+ }
+ let valid=result.filter(x=>x[1]>=5)
+ add(output,'small',valid.length>=2&&valid[0][2]>valid[1][2]?'Prueba editorial sugerida · Compara '+valid[0][0]+' y '+valid[1][0]+' con temas similares y mide ambos a las 48 h.':'Sin una ventaja clara entre dos grupos con al menos 5 publicaciones cada uno.')
+ }
+ dim.onchange=draw;draw()
+}
+function communityStudio(){
+ const root=q('#community');if(root.childElementCount)return
+ add(root,'h1','Comunidad · DJs')
+ add(root,'p','Busca en tu directorio o abre una búsqueda pública. Verifica la cuenta antes de escribir. Studio no envía mensajes.')
+ const directory=[['startingfromscratch','DJ Starting From Scratch','Toronto · Hip hop, R&B','https://www.mixcloud.com/djstartingfromscratch/'],['djkonnekt','DJ Konnekt','Toronto · Dancehall, Afrobeats','https://www.mixcloud.com/kdottdot/']]
+ let contacts=Object.assign(Object.create(null),JSON.parse(localStorage.getItem('studio.dj.v1')||'{}'))
+ const field=(host,title,tag='input')=>{let l=add(host,'label',title);return add(l,tag)}
+ const link=(host,title,url)=>{let a=add(host,'a',title);a.target='_blank';a.rel='noopener noreferrer';a.href=url;return a}
+ const search=field(root,'Nombre, ciudad, género o @usuario');search.placeholder='Ej. Toronto, house, @usuario'
+ const web=link(root,'Buscar perfiles públicos en la web','#')
+ const filter=field(root,'Seguimiento','select')
+ const stages=['Por revisar','Preseleccionado','Contactado','Respondió','No contactar']
+ for(let v of ['Todos',...stages])add(filter,'option',v)
+ let results=add(root,'div'),box=add(root,'div');box.className='studioBox'
+ function draw(){
+ results.replaceChildren()
+ let text=search.value.trim().replace(/^@/,'').toLowerCase()
+ web.href='https://www.google.com/search?q='+encodeURIComponent('site:instagram.com DJ '+text)
+ let people=[...directory,...Object.keys(contacts).filter(k=>!directory.some(r=>r[0]===k)).map(k=>[k,k,'Añadido en este dispositivo'])]
+ if(/^[a-z0-9_](?:[a-z0-9_.]{0,28}[a-z0-9_])?$/.test(text)&&!text.includes('..')&&!people.some(r=>r[0]===text)&&(search.value.startsWith('@')||!people.some(r=>r.join(' ').toLowerCase().includes(text))))people.push([text,text,'Usuario sin verificar'])
+ for(let row of people){
+ let [id,name,tags]=row,stage=contacts[id]||stages[0]
+ if(![id,name,tags].join(' ').toLowerCase().includes(text)||filter.selectedIndex&&stage!==filter.value)continue
+ let b=add(results,'button','@'+id+' · '+stage+' — '+tags);b.onclick=()=>select(row)
+ }
+ if(!results.children.length)add(results,'p','Sin coincidencias. Prueba la búsqueda web o pega un @usuario.')
+ }
+ function select([id,name,tags,url]){
+ box.replaceChildren()
+ add(box,'h3',name);link(box,'Abrir @'+id,'https://www.instagram.com/'+id+'/')
+ if(url)link(box,'Ver fuente',url)
+ let stage=field(box,'Estado local','select')
+ for(let s of stages)add(stage,'option',s)
+ stage.value=contacts[id]||stages[0]
+ let save=add(box,'button','Guardar seguimiento')
+ let note=add(box,'p','Solo se guarda el usuario y su estado en este navegador. Los textos no se guardan.')
+ let language=field(box,'Idioma','select');for(let l of ['Español','English'])add(language,'option',l)
+ let topic=field(box,'Consulta','select');for(let l of ['Canción recomendada','Tendencia local','Entrevista breve'])add(topic,'option',l)
+ let msg=field(box,'Borrador editable','textarea');msg.rows=6
+ let copy=add(box,'button','Copiar consulta')
+ function draft(){
+ let en=language.selectedIndex
+ msg.value=(en?'Hi @'+id+'! I’m with Flamingo. ':'¡Hola @'+id+'! Soy parte de Flamingo. ')+(en?['What’s one track that’s working in your sets lately, and why?','Which sound is gaining ground on your local dance floor?','Would you be open to a three-question interview about your sets?']:['¿Qué canción te está funcionando mejor en tus sets y por qué?','¿Qué sonido está ganando fuerza en las pistas de tu ciudad?','¿Te interesaría una entrevista de tres preguntas sobre tus sets?'])[topic.selectedIndex]+(en?' We’ll ask before sharing your answer.':' Te pediremos permiso antes de compartir tu respuesta.')
+ }
+ function guard(){copy.disabled=msg.disabled=stage.value===stages[4]||contacts[id]===stages[4]}
+ language.onchange=topic.onchange=draft;stage.onchange=guard;guard();draft()
+ save.onclick=()=>{contacts[id]=stage.value;localStorage.setItem('studio.dj.v1',JSON.stringify(contacts));note.textContent='Guardado en este navegador';guard();draw()}
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);note.textContent='Copiado. No se ha enviado.'}catch{msg.select();note.textContent='Selecciona Copiar en tu dispositivo.'}}
+ box.scrollIntoView({block:'nearest'})
+ }
+ search.oninput=filter.onchange=draw;draw()
+}
+q('#cmBtn').onclick=()=>screen(q('#community').hidden?'cm':'main')
+
+
+//cmEnd
 function screen(which){
+ q('#community').hidden=which!=='cm'
+ q('#cmBtn').textContent=which==='cm'?'Calendario':'CM · DJs'
+ if(which==='cm')communityStudio()
  tray.hidden=which!=='plan';counter();if(!tray.hidden)weekly()
  window.scrollTo(0,0)
  stats.hidden=which!=='stats';opp.hidden=which!=='opp';q('main').hidden=which!=='main'
@@ -483,7 +572,7 @@ async function load(key){
  let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error()
  let enc=await r.json();let k=await crypto.subtle.importKey('raw',Uint8Array.from(key.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
  model=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(enc.iv)},k,decode(enc.data))))
- localStorage.setItem('studio',key);q('form').hidden=true;q('main').hidden=false;switcher.hidden=false;opButton.hidden=false;await initDrafts(key)
+ localStorage.setItem('studio',key);q('form').hidden=true;q('main').hidden=false;q('#cmBtn').hidden=false;switcher.hidden=false;opButton.hidden=false;await initDrafts(key)
  q('#stamp').textContent='Toronto · Actualizado '+fmt(model.updated)+' · Imágenes hasta '+fmt(model.expires)
  q('#msg').textContent=Date.now()>Date.parse(model.expires)?'Imágenes vencidas. Pide a Codex actualizar el dashboard desde el PC.':''
  q('nav').replaceChildren()
