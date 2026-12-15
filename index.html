@@ -1,57 +1,162 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><title>Flamingo · Mesa editorial</title>
-<style>*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:22px 4%;background:#111529;color:#faf8ff;font:16px/1.45 system-ui}header,nav{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap;border-bottom:1px solid #343951;padding-bottom:16px}b{color:#ffb2cb;letter-spacing:.08em}header b{margin-right:auto}button,input{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#242a46;color:white;cursor:pointer}input{width:100%;margin:10px 0}button.on,form button{background:#ffb2cb;color:#17192a}form{max-width:490px;margin:12vh auto}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin-bottom:6px}p{color:#c6cade;white-space:pre-wrap;overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(7,1fr)}nav button{padding:12px 1px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start;gap:18px}article{background:#20253f;border-radius:16px;overflow:hidden}article div{padding:16px}img{width:100%;display:block;cursor:zoom-in}small,summary{color:#8ce4d2;cursor:pointer}summary{padding-top:14px}h3{margin:10px 0 0}dialog{padding:0;border:0;background:none}dialog img{max-height:90dvh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#080916ec}#msg{color:#ffd28f}@media(max-width:650px){nav{grid-template-columns:repeat(4,1fr)}header button{font-size:13px;padding:8px}header b{font-size:14px}}#week{margin:18px 0 0;width:100%}#grid.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#grid.week article{border-radius:6px;cursor:pointer}#grid.week img{aspect-ratio:1;object-fit:contain}#grid.week article div{padding:6px;font-size:12px;overflow-wrap:anywhere}#grid.week h3{font-size:13px}#grid.week h4{grid-column:1/-1;margin:14px 0 4px;color:#ffb2cb}#grid.week details{display:none}@media(max-width:780px){#grid.week{grid-template-columns:repeat(3,minmax(0,1fr))}#grid.week h3{font-size:11px}} </style>
-<header><b>FLAMINGO　/　STUDIO</b><button id=refresh>Recargar</button><button id=lock>Salir</button></header>
-<p id=msg></p><form hidden><h1>Mesa editorial</h1><p>Introduce la clave de tu PC. Este navegador recordará el acceso hasta que pulses Salir.</p><input required type=password autocomplete=off aria-label="Clave del dispositivo"><button>Abrir dashboard</button></form>
-<main hidden><h1>Mesa editorial</h1><p id=stamp></p><nav></nav><button id=week>Vista semanal · Todos los posts</button><h2></h2><section id=grid></section></main><dialog></dialog>
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Flamingo Social Viewer · 15–20 diciembre</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111529;color:#fbf8ff;font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1280px;margin:auto;padding:24px 5%}
+header{padding-bottom:4px}.brand,.pill,.eyebrow{color:#ffb4ce;font-weight:720;letter-spacing:.08em}
+h1{font-size:clamp(29px,5vw,48px);margin:4px 0}.sub{color:#bfc7de}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}button{background:#252a46;color:#fff;border:0;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+button[aria-selected=true]{color:#181b31;background:#ffb4ce}
+article{background:#1a1f38;margin-bottom:18px;border-radius:14px;padding:16px}
+summary{cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+summary h2{margin:0;flex:1;font-size:clamp(16px,2.6vw,23px)}.meta{color:#bfc7de;font-size:13px}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:13px 0}
+.slide{position:relative;aspect-ratio:1;overflow:hidden;container-type:inline-size;background:linear-gradient(135deg,#252944,#151a30);padding:4.5%;border:1px solid #424863;border-radius:11px;display:flex;flex-direction:column}
+.slide h3{font-size:6.6cqw;line-height:1.02;margin:.26em 0 .24em;max-width:100%;text-wrap:balance;overflow-wrap:anywhere}
+.slide .eyebrow{font-size:2.8cqw}.slide .cut{font-size:3cqw;color:#ffb4ce}.slide .explain{font-size:4.25cqw;line-height:1.24;max-width:92%;margin:3cqw 0}
+.hero-art{width:68%;aspect-ratio:1;min-height:0;object-fit:cover;border-radius:8px;margin:auto;display:block}
+.slide.hero .explain{text-align:center;font-size:4cqw;margin:2cqw auto 0}
+.ranking-list{list-style:none;margin:2.5cqw 0 0;padding:0;display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:.48cqw;flex:1;min-height:0}
+.rank-item{display:grid;grid-template-columns:6cqw 6.2cqw 1fr;gap:1.6cqw;align-items:center;padding:.36cqw 1cqw;border-radius:5px;background:#ffffff0d;min-height:0}
+.rank-item strong{color:#ffb4ce;font-size:3.5cqw}.rank-item img{width:5.85cqw;height:5.85cqw;object-fit:cover;border-radius:4px}
+.rank-text{min-width:0}.rank-text b,.rank-text span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:3.2cqw;line-height:1.04}.rank-text span{font-size:2.36cqw;color:#d2d7eb}
+.picks{display:grid;gap:2.2cqw;margin-top:3cqw}.pick{display:grid;grid-template-columns:16cqw 1fr;gap:3cqw;align-items:center}.pick img{width:16cqw;height:16cqw;object-fit:cover;border-radius:6px}
+.pick strong{display:block;color:#ffb4ce;font-size:4cqw}.pick span{display:block;font-size:3.1cqw;line-height:1.28}
+.copy{max-width:78ch;white-space:pre-wrap}.sources a{color:#aadfd8;overflow-wrap:anywhere}.source-note{font-size:13px;color:#c9cfe2}
+.detail .hero-art{width:43%;margin:auto auto 0}.detail h3{font-size:8cqw}
+</style>
+<header><div class="brand">FLAMINGO / SOCIAL STUDIO</div><h1>Mesa Editorial</h1><p class="sub">15–20 de diciembre de 2026 · Toronto · 7 publicaciones esta semana</p><nav role="tablist" aria-label="Días de la semana"></nav><p class="meta" id="refresh-status">Los cortes de referencia aparecen en cada lámina.</p></header>
+<main><section id="lineup" aria-live="polite"></section></main>
 <script>
-const q=s=>document.querySelector(s),add=(p,t,v='')=>{let n=document.createElement(t);n.textContent=v;p.append(n);return n},decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),fmt=s=>new Date(s).toLocaleString('es',{timeZone:'America/Toronto',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
-let model
-function cover(p){
- const c=document.createElement('canvas');c.width=c.height=1080
- const x=c.getContext('2d'),k=p.kind||p.title
- const color=({Analytics:'#95edda',Discovery:'#ffbbcd',News:'#ffce7a','Top Songs':'#b6baff',Community:'#ecff8f'})[k]||'#9dd9ff'
- x.fillStyle='#222843';x.fillRect(0,0,1080,1080);x.fillStyle=color;x.fillRect(0,0,1080,166)
- x.fillStyle='#17192a';x.font='bold 64px Arial';x.fillText(k.toUpperCase(),60,106,950)
- x.fillStyle=color;x.font='bold 38px Arial';x.fillText((p.format||'').toUpperCase(),60,263,950)
- x.fillStyle='white';x.font='bold 88px Arial';let line='',y=395
- for(let word of (p.topic||p.title).split(' ')){if(line&&x.measureText(line+' '+word).width>960){x.fillText(line,60,y,960);line='';y+=98}line+=(line?' ':'')+word}
- x.fillText(line,60,y,960);x.fillStyle=color;x.fillRect(60,954,960,4);x.font='bold 40px Arial';x.fillText('FLAMINGO    /    MAQUETA',60,1028)
- return c.toDataURL()
+let posts = /* POSTS_PAYLOAD */ [];
+const names=['Martes 15','Miércoles 16','Jueves 17','Viernes 18','Sábado 19','Domingo 20']
+const nav=document.querySelector('nav'), lineup=document.querySelector('#lineup')
+const chartRoot='https://flamingoapp-music.github.io/flamingoapp3/DATABASES/ALL_JSON/'
+let selected=0
+const el=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;parent.append(n);return n}
+function artwork(parent,entry,portrait=false,cls=''){
+ const url=(portrait&&entry.portrait)||entry.cover
+ if(!url||!url.startsWith('https://'))return el(parent,'span','')
+ const img=el(parent,'img','',cls);img.src=url;img.alt=portrait&&entry.portrait?entry.artist:entry.title;img.loading='lazy'
+ if(portrait&&entry.portrait&&entry.cover)img.onerror=()=>{img.onerror=null;img.src=entry.cover;img.alt=entry.title}
 }
-function render(day,focus){
- const weekly=!day,grid=q('#grid');grid.replaceChildren();grid.classList.toggle('week',weekly)
- q('#week').classList.toggle('on',weekly)
- const days=weekly?model.days:[day],all=days.flatMap(d=>d.posts)
- q('h2').textContent=(weekly?'Semana':day.name)+' · '+all.length+' piezas · '+all.filter(p=>!p.images.length).length+' maquetas'
- for(let btn of q('nav').children)btn.classList.toggle('on',btn.dataset.date===day?.date)
- for(let d0 of days){
- if(weekly)add(grid,'h4',d0.name+' · '+d0.date.slice(8)+'/'+d0.date.slice(5,7))
- for(let p of d0.posts){
- let a=add(grid,'article')
- if(weekly)a.onclick=()=>render(d0,p)
- function poster(img){img.onerror=null;img.src=cover(p);img.alt='Maqueta '+p.title}
- for(let url of (p.images.length?p.images:[null]).slice(0,weekly?1:undefined)){
- let img=add(a,'img');img.alt=p.title;img.loading='lazy';img.onerror=()=>poster(img);if(url)img.src=url;else poster(img)
- if(!weekly)img.onclick=()=>{let box=q('dialog');box.replaceChildren(img.cloneNode());box.showModal();box.onclick=()=>box.close()}}
- let d=add(a,'div');add(d,'small',p.time+' · '+(weekly?p.kind||p.title:p.status));add(d,'h3',weekly?p.format||p.title:p.topic||p.title)
- if(!p.images.length&&!weekly)add(d,'p','Maqueta de planificación · falta arte vinculado')
- if(p.caption&&!weekly){let sub=add(d,'details');add(sub,'summary','Ver caption');add(sub,'p',p.caption)}
- if(focus===p)requestAnimationFrame(()=>a.scrollIntoView({block:'start'}))
- }}}
-q('#week').onclick=()=>render(null)
-async function load(key){
- if(!key){q('form').hidden=false;return}
+function draw(parent,p,s,i){
+ const box=el(parent,'section','',`slide ${s.kind}`)
+ box.dataset.slide=String(i+1)
+ el(box,'div','FLAMINGOAPP','eyebrow');el(box,'h3',s.title);el(box,'div',s.sub,'cut')
+ if(s.kind==='ranking'){
+   const list=el(box,'ol','','ranking-list')
+   for(const item of s.entries){
+      const li=el(list,'li','','rank-item');el(li,'strong',String(item.rank).padStart(2,'0'));artwork(li,item,s.portraits)
+      const label=el(li,'div','','rank-text')
+      el(label,'b',item.title).title=item.title;el(label,'span',item.artist).title=item.artist
+   }
+ }else if(s.kind==='picks'){
+   const list=el(box,'div','','picks')
+   for(const [j,item] of s.entries.entries()){
+     const li=el(list,'div','','pick');artwork(li,item)
+     const label=el(li,'div');el(label,'strong',item.title);el(label,'span',`${item.artist} · #${item.rank}`);el(label,'span',s.notes[j])
+   }
+ }else{
+   if(s.kind==='detail'&&s.copy)el(box,'p',s.copy,'explain')
+   if(s.entries.length)artwork(box,s.entries[0],s.portraits,'hero-art')
+   if(s.kind==='hero'&&s.copy)el(box,'p',s.copy,'explain')
+ }
+}
+function show(i){
+ selected=i
+ for(const [j,b] of [...nav.children].entries())b.setAttribute('aria-selected',String(j===i))
+ lineup.replaceChildren()
+ if(i!==0){el(lineup,'p','Sin publicaciones programadas. La siguiente jornada se define después de revisar el martes.','sub');return}
+ el(lineup,'p','Martes 15 · 7 borradores · 18 láminas · horas de Toronto','sub')
+ for(const p of posts){
+  const a=el(lineup,'article'), details=el(a,'details');details.open=true
+  const head=el(details,'summary')
+  el(head,'span',p.time,'pill');el(head,'h2',p.title);el(head,'span',`${p.slides.length} ${p.slides.length===1?'lámina':'láminas'} · ${p.status}`,'meta')
+  const grid=el(details,'div','','slides');p.slides.forEach((s,n)=>draw(grid,p,s,n))
+  const copy=el(details,'details');el(copy,'summary','Caption y fuentes');el(copy,'p',p.caption,'copy')
+  el(copy,'p','Objetivo · '+p.objective,'source-note')
+  for(const s of p.slides.filter(s=>s.kind==='ranking')){
+   const list=el(copy,'details')
+   el(list,'summary',s.title+' · lista completa')
+   const entries=el(list,'ol')
+   for(const item of s.entries)el(entries,'li',item.title+' · '+item.artist)
+  }
+  const ul=el(copy,'ul','','sources')
+  for(const url of p.sources){const a=el(el(ul,'li'),'a',new URL(url).hostname+new URL(url).pathname);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+ }
+}
+function start(){
+ nav.replaceChildren()
+ for(const [i,name] of names.entries()){const b=el(nav,'button',name);b.setAttribute('role','tab');b.onclick=()=>show(i)}
+ show(0)
+ refreshCharts()
+ if(!window.chartTimer)window.chartTimer=setInterval(()=>{if(!document.hidden)refreshCharts()},300000)
+}
+async function refreshCharts(){
+ const status=document.querySelector('#refresh-status')
+ const slides=posts.flatMap(p=>p.slides.filter(s=>s.chart))
  try{
- let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error()
- let enc=await r.json();let k=await crypto.subtle.importKey('raw',Uint8Array.from(key.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
- model=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(enc.iv)},k,decode(enc.data))))
- localStorage.setItem('studio',key);q('form').hidden=true;q('main').hidden=false
- q('#stamp').textContent='Toronto · Actualizado '+fmt(model.updated)+' · Imágenes hasta '+fmt(model.expires)
- q('#msg').textContent=Date.now()>Date.parse(model.expires)?'Imágenes vencidas. Pide a Codex actualizar el dashboard desde el PC.':''
- q('nav').replaceChildren()
- for(let d of model.days){let btn=add(q('nav'),'button',d.name.slice(0,3)+' '+d.date.slice(-2));btn.dataset.date=d.date;btn.onclick=()=>render(d)}
- render(null)
- }catch{q('form').hidden=false;q('#msg').textContent='Revisa la clave o vuelve a cargar cuando GitHub termine de actualizar.'}}
-q('form').onsubmit=e=>{e.preventDefault();load(q('input').value.trim())}
-q('#refresh').onclick=()=>location.reload();q('#lock').onclick=()=>{localStorage.removeItem('studio');location.reload()};load(localStorage.getItem('studio'))
-</script></html>
+   const exports=new Map(await Promise.all(slides.map(async s=>{
+     const response=await fetch(chartRoot+'SP_'+s.chart+'.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'})
+     if(!response.ok)throw Error('Chart unavailable')
+     const rows=(await response.json()).slice(0,10)
+     if(rows.length!==10||rows.some((r,j)=>r.Position!==j+1||!r.Artist||!r.Title||r.ChartDate!==rows[0].ChartDate))throw Error('Invalid chart')
+     return [s.chart,rows]
+   })))
+   let changed=false
+   for(const p of posts){
+     const group=p.slides.filter(s=>s.chart)
+     if(!group.length)continue
+     const cut=exports.get(group[0].chart)[0].ChartDate
+     if(!group.every(s=>exports.get(s.chart)[0].ChartDate===cut&&cut>=s.date))continue
+     if(!group.some(s=>cut>s.date))continue
+     for(const s of group){
+       const portraits=new Map(s.entries.map(e=>[e.artist,e.portrait]))
+       s.entries=exports.get(s.chart).map(r=>({rank:r.Position,title:r.Title,artist:r.Artist,cover:r.CoverImage,portrait:portraits.get(r.Artist)}))
+       s.sub='Spotify Top 10 · '+cut
+       s.date=cut
+     }
+     p.caption='Latest matching Spotify Top 10s · '+cut+'\n\n'+group.map(s=>s.title.replace('Top Songs · ','')+': “'+s.entries[0].title+'” by '+s.entries[0].artist).join('\n')+'\n\nSave the three charts for your next listen. #FlamingoApp #SpotifyCharts'
+     changed=true
+   }
+   if(changed)show(selected)
+   status.textContent='Los carruseles de Spotify consultan los cortes publicados cada 5 min. Los focos y el análisis conservan su corte editorial.'
+ }catch{
+   status.textContent='Se muestra el corte verificado de referencia. Los rankings se refrescan cuando hay cortes públicos comparables.'
+ }
+}
+async function unlock(code){
+ if(!/^[0-9a-f]{32}$/i.test(code||''))throw Error('Invalid key')
+ const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(code.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
+ const response=await fetch('data.json?v='+Date.now(),{cache:'no-store'})
+ if(!response.ok)throw Error('Calendar unavailable')
+ const enc=await response.json()
+ const decoded=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(enc.iv)},key,bytes(enc.data))))
+ if(!Array.isArray(decoded)||decoded.length!==7)throw Error('Wrong calendar version')
+ posts=decoded
+ localStorage.setItem('studio',code)
+}
+function gate(){
+ const form=el(lineup,'form'), label=el(form,'label','Clave del dispositivo ')
+ const input=el(label,'input');input.type='password';input.autocomplete='off';input.required=true
+ const button=el(form,'button','Abrir dashboard');button.type='submit'
+ const message=el(form,'p','','meta')
+ const lock=el(document.querySelector('header'),'button','Salir')
+ lock.onclick=()=>{localStorage.removeItem('studio');location.reload()}
+ async function attempt(code){
+  try{await unlock(code);form.remove();start()}
+  catch{message.textContent='No se pudo abrir esta copia. Revisa la clave o recarga cuando termine el despliegue.'}
+ }
+ form.onsubmit=e=>{e.preventDefault();attempt(input.value.trim())}
+ const saved=localStorage.getItem('studio')
+ if(saved)attempt(saved)
+}
+if(posts.length)start();else gate()
+</script>
+</html>
