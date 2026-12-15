@@ -1,8 +1,34 @@
-<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Flamingo · Galería</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#121528;color:#f5f5ff;font:16px system-ui}header{height:64px;display:flex;align-items:center;gap:16px;padding:0 4%;border-bottom:1px solid #393d58}b{color:#ffacc7;letter-spacing:.12em}main{max-width:620px;margin:12vh auto;padding:24px}input,button{font:inherit;padding:14px;border-radius:9px;border:0}input{width:100%;margin:16px 0}button{background:#ffacc7;color:#18162a;cursor:pointer}iframe{width:100%;height:calc(100dvh - 69px);border:0}a{margin-left:auto;color:#90e6dd}</style>
-<header><b>FLAMINGO</b> Social Studio <a href="./">Otra galería</a></header>
-<main><h1>Revisión de publicaciones</h1><p>Abre el enlace privado de la tanda o pega la URL temporal de la galería HTML de Cloudflare. Si ha vencido, genera una vista nueva desde Studio.</p><form><input required type=url placeholder="https://…r2.cloudflarestorage.com/…" aria-label="Galería de Cloudflare"><button>Ver publicaciones</button></form><p id="notice"></p></main>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><title>Flamingo · Mesa editorial</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:22px 4%;background:#111529;color:#faf8ff;font:16px/1.45 system-ui}header,nav{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap;border-bottom:1px solid #343951;padding-bottom:16px}b{color:#ffb2cb;letter-spacing:.08em}header b{margin-right:auto}button,input{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#242a46;color:white;cursor:pointer}input{width:100%;margin:10px 0}button.on,form button{background:#ffb2cb;color:#17192a}form{max-width:490px;margin:12vh auto}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin-bottom:6px}p{color:#c6cade;white-space:pre-wrap;overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(7,1fr)}nav button{padding:12px 1px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start;gap:18px}article{background:#20253f;border-radius:16px;overflow:hidden}article div{padding:16px}img{width:100%;display:block;cursor:zoom-in}small,summary{color:#8ce4d2;cursor:pointer}summary{padding-top:14px}h3{margin:10px 0 0}dialog{padding:0;border:0;background:none}dialog img{max-height:90dvh;object-fit:contain;cursor:zoom-out}dialog::backdrop{background:#080916ec}#msg{color:#ffd28f}@media(max-width:650px){nav{grid-template-columns:repeat(4,1fr)}header button{font-size:13px;padding:8px}header b{font-size:14px}}</style>
+<header><b>FLAMINGO　/　STUDIO</b><button id=refresh>Recargar</button><button id=lock>Salir</button></header>
+<p id=msg></p><form hidden><h1>Mesa editorial</h1><p>Introduce la clave de tu PC. Este navegador recordará el acceso hasta que pulses Salir.</p><input required type=password autocomplete=off aria-label="Clave del dispositivo"><button>Abrir dashboard</button></form>
+<main hidden><h1>Mesa editorial</h1><p id=stamp></p><nav></nav><h2></h2><section id=grid></section></main><dialog></dialog>
 <script>
-function show(value){try{const u=new URL(value);if(u.protocol!=='https:'||!u.hostname.endsWith('.r2.cloudflarestorage.com')||!u.pathname.endsWith('.html')||!u.searchParams.has('X-Amz-Signature'))throw Error();const f=document.createElement('iframe');f.setAttribute('sandbox','');f.title='Galería privada';f.src=u.href;document.querySelector('main').hidden=true;document.body.append(f)}catch{document.querySelector('#notice').textContent='Usa una galería HTML firmada de Cloudflare R2.'}}
-document.querySelector('form').onsubmit=e=>{e.preventDefault();show(document.querySelector('input').value.trim())};if(location.hash)show(location.hash.slice(1))
+const q=s=>document.querySelector(s),add=(p,t,v='')=>{let n=document.createElement(t);n.textContent=v;p.append(n);return n},decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),fmt=s=>new Date(s).toLocaleString('es',{timeZone:'America/Toronto',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
+let model
+function render(day){
+ q('#grid').replaceChildren();q('h2').textContent=day.name+' · '+day.posts.length+' piezas'
+ for(let btn of q('nav').children)btn.classList.toggle('on',btn.dataset.date===day.date)
+ for(let p of day.posts){
+ let a=add(q('#grid'),'article')
+ for(let url of p.images){let img=add(a,'img');img.alt=p.title;img.src=url;img.onerror=()=>img.replaceWith('Imagen no disponible. Renueva desde el PC.');img.onclick=()=>{let box=q('dialog');box.replaceChildren(img.cloneNode());box.showModal();box.onclick=()=>box.close()}}
+ let d=add(a,'div');add(d,'small',p.time+'　·　'+p.status);add(d,'h3',p.title)
+ if(!p.images.length)add(d,'p','Sin imagen vinculada')
+ if(p.caption){let sub=add(d,'details');add(sub,'summary','Ver caption');add(sub,'p',p.caption)}
+ }}
+async function load(key){
+ if(!key){q('form').hidden=false;return}
+ try{
+ let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error()
+ let enc=await r.json();let k=await crypto.subtle.importKey('raw',Uint8Array.from(key.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
+ model=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(enc.iv)},k,decode(enc.data))))
+ localStorage.setItem('studio',key);q('form').hidden=true;q('main').hidden=false
+ q('#stamp').textContent='Toronto · Actualizado '+fmt(model.updated)+' · Imágenes hasta '+fmt(model.expires)
+ q('#msg').textContent=Date.now()>Date.parse(model.expires)?'Imágenes vencidas. Pide a Codex actualizar el dashboard desde el PC.':''
+ q('nav').replaceChildren()
+ for(let d of model.days){let btn=add(q('nav'),'button',d.name.slice(0,3)+' '+d.date.slice(-2));btn.dataset.date=d.date;btn.onclick=()=>render(d)}
+ render(model.days.at(-1))
+ }catch{q('form').hidden=false;q('#msg').textContent='Revisa la clave o vuelve a cargar cuando GitHub termine de actualizar.'}}
+q('form').onsubmit=e=>{e.preventDefault();load(q('input').value.trim())}
+q('#refresh').onclick=()=>location.reload();q('#lock').onclick=()=>{localStorage.removeItem('studio');location.reload()};load(localStorage.getItem('studio'))
 </script></html>
