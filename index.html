@@ -391,6 +391,39 @@ function communityStudio(){
  language.onchange=topic.onchange=draft;stage.onchange=guard;guard();draft()
  save.onclick=()=>{profiles[id]=attrs.map(el=>el.value.trim());localStorage.setItem("studio.profiles.v1",JSON.stringify(profiles));contacts[id]=stage.value;localStorage.setItem('studio.dj.v1',JSON.stringify(contacts));note.textContent='Guardado en este navegador';guard();draw()}
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);note.textContent='Copiado. No se ha enviado.'}catch{msg.select();note.textContent='Selecciona Copiar en tu dispositivo.'}}
+ const guide=add(box,'div');guide.className='studioBox';guide.id='djGuide'
+ const key='studio.interview.v1.'+id.toLowerCase()
+ let flow=JSON.parse(localStorage.getItem(key)||'null')||{step:0,lang:0}
+ const questions={"es": ["¡Gracias por responder! Estoy trabajando en Flamingo para ayudar a DJs a encontrar y ordenar música. ¿Te puedo hacer tres preguntas cortas por aquí? Un asistente enviará las preguntas y yo te responderé entre ellas. Usaremos tus respuestas sin tu nombre para mejorar la app.", "Cuando buscas música, ¿por dónde empiezas? ¿Cómo ordenas los temas que guardas en tu biblioteca?", "Piensa en tu último set. Mientras mezclabas, ¿en qué te fijaste para elegir el siguiente tema?", "¿Qué te ayudaría a encontrar el tema adecuado más rápido? ¿Usas algún programa para eso?"], "en": ["Thanks for replying! I’m working on Flamingo to help DJs find and organize music. Can I ask three quick questions here? An assistant will send the questions and I’ll reply between them. We’ll use your answers without your name to improve the app.", "When you’re looking for music, where do you start? How do you organize the tracks you keep?", "Think back to your last set. While you were mixing, what did you look for when choosing the next track?", "What would help you find the right track faster? Do you use any software for that?"]}
+ function renderGuide(){
+ guide.replaceChildren()
+ add(guide,'h3','Entrevista guiada · @'+id)
+ if(stage.value===stages[4]||contacts[id]===stages[4]){add(guide,'p','No contactar');return}
+ let i=flow.step
+ let labels=['Saluda en Instagram. Espera su respuesta.','Invitación','Espera su consentimiento explícito.','1 · Biblioteca','Espera la respuesta 1 y contesta tú en Instagram.','2 · Siguiente tema','Espera la respuesta 2 y contesta tú en Instagram.','3 · Tiempo y software','Espera la última respuesta y despídete personalmente.','Entrevista completada','Entrevista detenida']
+ add(guide,'p',labels[i])
+ function advance(n){flow.step=n;localStorage.setItem(key,JSON.stringify(flow));renderGuide()}
+ if(i>=9)return
+ add(guide,'small','Modo manual · Solo guarda el paso y el idioma en este navegador. No lo uses en paralelo con el bot.')
+ if(!i){
+ let lang=field(guide,'Idioma de la entrevista','select')
+ for(let l of ['Español','English'])add(lang,'option',l)
+ lang.selectedIndex=flow.lang
+ lang.onchange=()=>flow.lang=lang.selectedIndex
+ }
+ if(i%2){
+ let text=field(guide,'Texto para Instagram','textarea');text.rows=i===1?8:4
+ text.value=questions[flow.lang?'en':'es'][(i-1)/2]
+ let btn=add(guide,'button','Copiar texto')
+ btn.onclick=async()=>{try{await navigator.clipboard.writeText(text.value);btn.textContent='Copiado · Pégalo en Instagram'}catch{text.select()}}
+ }
+ add(guide,'button',['El DJ respondió al saludo','Ya envié la invitación','Aceptó las tres preguntas','Envié la primera pregunta','Respondió y ya le contesté','Envié la segunda pregunta','Respondió y ya le contesté','Envié la tercera pregunta','Finalizar entrevista'][i]).onclick=()=>advance(i+1)
+ add(guide,'button','Detener entrevista').onclick=()=>advance(10)
+ }
+ const priorSave=save.onclick
+ save.onclick=()=>{priorSave();if(stage.value===stages[4]){flow.step=10;localStorage.setItem(key,JSON.stringify(flow))}renderGuide()}
+ stage.onchange=()=>{guard();renderGuide()}
+ renderGuide()
  box.scrollIntoView({block:'nearest'})
  }
  area.oninput=genre.oninput=role.onchange=search.oninput=filter.onchange=draw;draw()
