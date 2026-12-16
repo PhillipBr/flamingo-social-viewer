@@ -51,7 +51,7 @@
 <dialog id="composer" aria-labelledby="composerTitle">
 <div class="bar"><h2 id="composerTitle">Editar post</h2><button id="exitEditor">Cerrar</button></div>
 <div class="inside">
-<p><b>Vista previa</b> · Los cambios duran hasta cerrar el formulario. No se guardan en Excel ni se envían al bot.</p>
+<p><b>Vista previa</b> · Guarda una versión en el apartado 04 antes de cerrar. No se guardan en Excel ni se envían al bot.</p>
 <div class="mini"><img id="sample" alt="Referencia visual"><div><small id="spec"></small><strong id="headline"></strong></div></div>
 <h3>01 · Planificación</h3>
 <div class="pair"><label>Fecha<input type=date id="edDate"></label><label>Hora · Toronto<input type=time id="edTime" min="07:00"></label></div>
@@ -75,7 +75,41 @@
 <small>Plan de edición. Añade la pista en Instagram y comparte el post en tu historia cinco minutos después de la publicación real. El bot no añade audio.</small>
 <label>Caption final · inglés<textarea rows=6 id="edCaption"></textarea></label><small id="countCaption"></small>
 <p>El arte actual sirve de referencia. La proporción y el titular son propuestas para el futuro editor.</p>
-<button disabled id="submitCloud">Subir a Supabase · pendiente de conexión</button>
+<section id="cloudDrafts">
+<h3>04 · Borradores privados</h3>
+<small>Guarda versiones en Supabase. El calendario, Excel y el bot quedan sin cambios.</small>
+<div id="studioLogin">
+<label>Correo de usuario de la app<input type="email" autocomplete="username" id="studioEmail"></label>
+<label>Contraseña de la app<input type="password" autocomplete="current-password" id="studioPassword"></label>
+<button type="button" id="studioEnter">Conectar con Supabase</button></div>
+<div hidden id="studioConnected">
+<button type="button" id="submitCloud">Guardar versión privada</button>
+<button type="button" id="studioList">Ver mis últimas 30 versiones</button>
+<select id="studioVersion" aria-label="Versión guardada"></select>
+<button type="button" id="studioLoad">Cargar versión en el editor</button>
+<button type="button" id="studioExit">Desconectar</button></div>
+<p role="status" id="studioNotice"></p>
+<details><summary>Configuración inicial</summary>
+<p>Ejecuta este SQL una sola vez en el proyecto FlamingoDJ App.</p>
+<textarea readonly id="studioSQL" rows="5">begin;
+create table public.studio_post_drafts (
+ id uuid primary key default gen_random_uuid(),
+ owner_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+ created_at timestamptz not null default now(),
+ draft jsonb not null check (jsonb_typeof(draft)=&#x27;object&#x27; and octet_length(draft::text)&lt;100000)
+);
+alter table public.studio_post_drafts enable row level security;
+revoke all on public.studio_post_drafts from public, anon, authenticated;
+grant select, insert(draft) on public.studio_post_drafts to authenticated;
+create policy own_drafts on public.studio_post_drafts for select to authenticated using (owner_id=(select auth.uid()));
+create policy new_drafts on public.studio_post_drafts for insert to authenticated with check (owner_id=(select auth.uid()));
+create index studio_drafts_by_owner on public.studio_post_drafts(owner_id,created_at desc);
+commit;
+</textarea>
+<button type="button" id="studioCopy">Copiar SQL</button>
+<a target="_blank" rel="noopener noreferrer" href="https://supabase.com/dashboard/project/hcqfgmjqtwnbjhexfrbh/sql/new">Abrir SQL Editor</a></details>
+</section>
+
 </div></dialog>
 
 <script>
@@ -586,7 +620,74 @@ function weekly(){
 planBtn.onclick=()=>screen(tray.hidden?'plan':'main')
 
 const modal=q('#composer')
+function studioCloud(){
+ const base='https://hcqfgmjqtwnbjhexfrbh.supabase.co'
+ const apikey='sb_publishable_VKBJDnfL5-O3m0JcuoE5Pw_Ogxys3al'
+ const path='/rest/v1/studio_post_drafts'
+ const el=id=>document.getElementById(id)
+ const fields=[...el('composer').querySelectorAll('input[id^=ed],select[id^=ed],textarea[id^=ed]')]
+ const say=text=>el('studioNotice').textContent=text
+ let token='',rows=[],source=null
+ function session(value){
+  token=value;rows=[];el('studioVersion').replaceChildren()
+  el('studioConnected').hidden=!token;el('studioLogin').hidden=!!token
+  el('studioPassword').value=''
+ }
+ async function call(route,body){
+  const headers={apikey,'Content-Type':'application/json'}
+  if(token)headers.Authorization='Bearer '+token
+  const r=await fetch(base+route,{headers,redirect:'error',method:body?'POST':'GET',body:body?JSON.stringify(body):undefined})
+  if(!r.ok){
+   if(r.status===401)session('')
+   throw Error(r.status===404?'Falta ejecutar el SQL de configuración.':route.startsWith('/auth')?'Comprueba el usuario y contraseña de la app.':'Supabase respondió '+r.status+'. Revisa la sesión y los permisos.')
+  }
+  return r.status===201||r.status===204?null:r.json()
+ }
+ function action(id,fn){
+  const btn=el(id)
+  btn.onclick=async e=>{
+   e.preventDefault();btn.disabled=true
+   try{await fn()}catch(err){say(err instanceof TypeError?'Comprueba tu conexión y vuelve a intentar.':err.message)}
+   finally{btn.disabled=false}
+  }
+ }
+ action('studioCopy',async()=>{await navigator.clipboard.writeText(el('studioSQL').value);say('SQL copiado.')})
+ action('studioEnter',async()=>{
+  const password=el('studioPassword').value;el('studioPassword').value=''
+  const result=await call('/auth/v1/token?grant_type=password',{email:el('studioEmail').value.trim(),password})
+  if(!result.access_token)throw Error('Falta la sesión de usuario.')
+  session(result.access_token);say('Conectado en esta pestaña.')
+ })
+ action('studioExit',async()=>{session('');say('Sesión retirada de esta pestaña.')})
+ action('submitCloud',async()=>{
+  if(!token||!el('edTitle').value.trim())throw Error('Conecta tu cuenta y escribe un titular.')
+  if(fields.some(f=>!f.reportValidity()))return
+  const values=Object.fromEntries(fields.map(f=>[f.id,f.value]))
+  await call(path,{draft:{source,values}})
+  say('Versión guardada en Supabase. Pendiente de revisión.')
+ })
+ action('studioList',async()=>{
+  const current=token
+  const data=await call(path+'?select=id,created_at,draft&order=created_at.desc&limit=30')
+  if(!current||current!==token)return
+  rows=data.filter(r=>r.draft?.values?.edTitle)
+  el('studioVersion').replaceChildren(...rows.map((r,i)=>new Option(new Date(r.created_at).toLocaleString('es')+' · '+r.draft.values.edTitle,i)))
+  say(rows.length?'Elige una versión y pulsa Cargar.':'Todavía no hay borradores.')
+ })
+ action('studioLoad',async()=>{
+  const item=rows[el('studioVersion').selectedIndex]?.draft
+  if(!item||!confirm('¿Reemplazar los campos actuales con esta versión?'))return
+  for(const f of fields)if(typeof item.values[f.id]==='string')f.value=item.values[f.id]
+  source=item.source
+  el('composer').dispatchEvent(new Event('input'))
+  say('Versión cargada. La imagen de referencia corresponde al post abierto.')
+ })
+ return (day,p)=>{source=p?{date:day?.date,time:p.time,title:p.title}:null;say('')}
+}
+const startCloudDraft=studioCloud()
+
 function openPost(day,p,key){
+ startCloudDraft(day,p)
  const choices=(id,items,value)=>{
  const node=q(id);node.replaceChildren()
  if(value&&!items.includes(value))items.unshift(value)
